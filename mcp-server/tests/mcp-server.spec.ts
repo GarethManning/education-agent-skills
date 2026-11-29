@@ -250,7 +250,7 @@ test.describe("MCP Server — skill tools", () => {
       },
     });
     expect(integerError.isError).toBe(true);
-    expect((integerError.content as Array<{ text: string }>)[0].text).toContain("Expected number, received string");
+    expect((integerError.content as Array<{ text: string }>)[0].text).toMatch(/expected number, received string/i);
 
     const booleanError = await client.callTool({
       name: "ai-learning-boundary-mapper",
@@ -261,7 +261,7 @@ test.describe("MCP Server — skill tools", () => {
       },
     });
     expect(booleanError.isError).toBe(true);
-    expect((booleanError.content as Array<{ text: string }>)[0].text).toContain("Expected boolean, received string");
+    expect((booleanError.content as Array<{ text: string }>)[0].text).toMatch(/expected boolean, received string/i);
   });
 });
 

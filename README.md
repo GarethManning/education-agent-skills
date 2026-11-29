@@ -13,19 +13,29 @@
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![Last Commit](https://img.shields.io/github/last-commit/GarethManning/education-agent-skills)](https://github.com/GarethManning/education-agent-skills/commits/main)
 
-**Turn Claude, Google Antigravity, or OpenAI Codex into an evidence-based teaching, curriculum, and classroom-resource partner — free, open-source, and running 100% locally on your own AI account.**
+**An open-source library of 165 research-grounded education skills across 20 domains — available as ready-to-install plugins, portable Agent Skills folders, one-line CLI installs, local MCP, or simple copy-paste prompts.**
 
-Built on **165 research-grounded education skills across 20 domains** with zero external servers, zero subscriptions, and zero student data collection.
+Free, open-source (**CC BY-SA 4.0**), and running **100% locally on your own AI account** with zero external servers, subscriptions, or student data collection.
 
-- **Install the flagship Educator Toolkit in 60 seconds →** [Download & Install](#install-in-60-seconds)
-- **See what it actually builds →** [Try It With a Real Prompt](#try-it-with-a-real-prompt)
-- **Developers, EdTech builders & existing v3.1.0 setups →** [Portable ZIP, schema, local MCP & compatibility](#agent-skills-format-and-verification)
+### Choose How You Want to Use the Library
+
+| How You Want to Use It | What's Included | Fastest Way to Start |
+|---|---|---|
+| **Educator Plugin (Recommended for Teachers & Leaders)** | **152 educator skills** (Domains 1–19) behind 8 lightweight routers (~520 tokens) + 4 specialist agents | Install **`educator-toolkit`** in Claude, Antigravity, or Codex — or [download `educator-toolkit-v3.2.0.zip`](https://github.com/GarethManning/education-agent-skills/releases/download/v3.2.0/educator-toolkit-v3.2.0.zip) |
+| **All 165 Skills via CLI (`skills.sh` — 29K+ installs)** | **All 165 skills** (Domains 1–20, pick individual skills or `--all`) | Run `npx skills add GarethManning/education-agent-skills` |
+| **All 165 Skills as Portable ZIP or Complete Bundle** | **All 165 skills** (Domains 1–20, standard `SKILL.md` folders or full plugin bundle) | Download [Portable Agent Skills ZIP (165 skills)](https://github.com/GarethManning/education-agent-skills/releases/download/v3.1.0/education-agent-skills-portable-v3.1.0.zip) or [Complete Plugin Bundle ZIP (`v3.2.0`)](https://github.com/GarethManning/education-agent-skills/releases/download/v3.2.0/education-agent-skills-v3.2.0.zip) |
+| **Student Study Coach (Separate Learner Mode)** | **13 student-facing skills** (Domain 20) kept isolated from teacher tools | Install **`edu-student`** alone in a learner workspace — or [download `edu-student-v3.2.0.zip`](https://github.com/GarethManning/education-agent-skills/releases/download/v3.2.0/edu-student-v3.2.0.zip) |
+| **Zero-Setup Copy & Paste / Hermes / Local MCP** | **All 165 skills** in any AI chat, Hermes Agent, or local Claude Desktop MCP | Browse [`skills/`](skills/) directly · [All install methods below](#install-in-60-seconds) |
+
+- **Jump to full download & install steps →** [Install in 60 Seconds](#install-in-60-seconds)
+- **See real classroom outputs →** [Try It With a Real Prompt](#try-it-with-a-real-prompt)
+- **Browse all 20 domains (165 skills) →** [The 20 Domains](#the-20-domains)
 
 ---
 
-## Start Here: `educator-toolkit` (Evidence-Based Teaching & Curriculum)
+## Flagship Plugin: `educator-toolkit` (152 Educator Skills in 1 Lightweight Install)
 
-Most teachers, university lecturers, curriculum leads, and school leaders only ever need **one plugin**: **`educator-toolkit`**.
+For most K–12 teachers, university lecturers, curriculum leads, and school leaders, **`educator-toolkit`** is the easiest way to use Domains 1–19 without overflowing your AI's context window (while keeping Domain 20 student coaching separate in `edu-student`).
 
 Instead of dumping 152 long guides into your AI chat at once (which slows models down and causes clients to quietly drop skills), **`educator-toolkit`** works like a **filing cabinet with 8 labelled drawers**:
 
@@ -45,9 +55,12 @@ Instead of dumping 152 long guides into your AI chat at once (which slows models
 
 All plugins are free, open-source (**CC BY-SA 4.0**), and run locally using **your own AI subscription or tokens**. Nothing you previously used is deprecated — manual copy-paste, the portable Agent Skills ZIP, Hermes, local MCP, and the original 165-skill `education-agent-skills` bundle all continue working unchanged.
 
-### 1. Direct Download (Easiest One-File ZIP)
+### 1. Direct ZIP Downloads (Pick What You Need)
 
-- **Download [`educator-toolkit-v3.2.0.zip`](https://github.com/GarethManning/education-agent-skills/releases/download/v3.2.0/educator-toolkit-v3.2.0.zip)** from the [v3.2.0 GitHub Release](https://github.com/GarethManning/education-agent-skills/releases/tag/v3.2.0) — ready to upload directly in **Claude Desktop / CoWork** or install locally in **Google Antigravity** (`agy plugin install ./educator-toolkit-v3.2.0.zip`).
+- **Flagship Educator Plugin (152 educator skills, Domains 1–19):** Download [`educator-toolkit-v3.2.0.zip`](https://github.com/GarethManning/education-agent-skills/releases/download/v3.2.0/educator-toolkit-v3.2.0.zip) — ready to upload in Claude Desktop / CoWork or install in Antigravity (`agy plugin install ./educator-toolkit-v3.2.0.zip`).
+- **All 165 Skills — Portable Agent Skills ZIP (Domains 1–20, `skills-ref` verified):** Download [`education-agent-skills-portable-v3.1.0.zip`](https://github.com/GarethManning/education-agent-skills/releases/download/v3.1.0/education-agent-skills-portable-v3.1.0.zip) — extract and copy any or all 165 standard `SKILL.md` folders into any Agent Skills-compatible client.
+- **All 165 Skills — Complete Plugin Bundle (Domains 1–20, v3.1.0 compatibility):** Download [`education-agent-skills-v3.2.0.zip`](https://github.com/GarethManning/education-agent-skills/releases/download/v3.2.0/education-agent-skills-v3.2.0.zip) (or browse all 11 ZIPs on the [v3.2.0 GitHub Release page](https://github.com/GarethManning/education-agent-skills/releases/tag/v3.2.0)).
+- **Standalone Student Study Coach (13 Domain-20 skills, separate learner workspace):** Download [`edu-student-v3.2.0.zip`](https://github.com/GarethManning/education-agent-skills/releases/download/v3.2.0/edu-student-v3.2.0.zip).
 
 ### 2. Claude (Desktop / CoWork) & Claude Code
 
