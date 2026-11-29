@@ -42,31 +42,38 @@ The exporter rejects duplicate names/IDs, invalid metadata, unsafe paths, collis
 
 ### Existing integrations
 
-Claude Code 2.1.275+ command recommended by the tested 2.1.307 validator:
+Install focused modular packs (starting with `edu-core`) rather than loading all 165 skills at once. See [docs/PLUGINS.md](PLUGINS.md) for the full 9-pack catalog.
+
+Claude Code:
 
 ```text
-/plugin install education-agent-skills --marketplace GarethManning/education-agent-skills
+/plugin install edu-core --marketplace GarethManning/education-agent-skills
 ```
 
-For Codex, register the checkout **and install** its plugin:
+Google Antigravity:
 
 ```bash
-codex plugin marketplace add "$PWD"
-codex plugin add education-agent-skills@education-agent-skills
-codex plugin list --marketplace education-agent-skills --json
+agy plugin install https://github.com/GarethManning/education-agent-skills/tree/main/plugins/edu-core
 ```
 
-Run these from the repository root. `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` list 20 domain directories; `.agents/plugins/marketplace.json` supplies the Codex marketplace. There is no root `plugin.json`. See [Codex setup and cache updates](CODEX.md), [Hermes setup](HERMES.md) and [MCP retirement and migration](HOSTED_MCP_ACCESS.md).
+OpenAI Codex:
 
-The receipt distinguishes Codex 0.163.0-alpha.11.1 isolated install/list checks, Claude 2.1.307 manifest validation with advisories, and Hermes v0.18.0 (2026.7.1) isolated portable listing/resource reads. Actual model activation, real client settings and hosted updates were not tested. Updating a cloned source does not prove installed caches or copied folders refreshed.
+```bash
+codex plugin marketplace add GarethManning/education-agent-skills
+codex plugin add edu-core@education-agent-skills
+```
+
+Each modular bundle under `plugins/<pack>/` (plus the backwards-compatible `plugins/education-agent-skills/` archive) is generated from `plugin-catalog.json` with co-located `plugin.json` (Antigravity / Agent Plugins 1.0.0), `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and flat `skills/<skill-name>/SKILL.md` directories. Root `.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` index all bundles; there is no root `plugin.json`. See [Multi-Platform Plugin Guide](PLUGINS.md), [Codex setup](CODEX.md), [Hermes setup](HERMES.md), and [MCP retirement and migration](HOSTED_MCP_ACCESS.md).
+
+The v3.1.0 receipt records earlier Codex 0.163.0-alpha.11.1, Claude 2.1.307, and Hermes v0.18.0 (2026.7.1) checks. Use `bash scripts/verify-plugins-local.sh` to re-verify all generated bundles locally against `agy`, `claude`, and isolated `codex` CLIs. Actual model activation, real client settings and hosted updates are outside static validation checks. Updating a cloned source does not prove installed caches or copied folders refreshed.
 
 ### Invocation and version boundaries
 
-Twelve sources use Claude's `disable-model-invocation: true`; matching Codex `agents/openai.yaml` sidecars set `allow_implicit_invocation: false`. MCP exposes those skills as explicit prompts, excluding them from model-invocable tools. The portable export preserves metadata and policies, but the standard has no universal explicit-only control: other clients may ignore them. An eligible skill is a candidate for selection, not a guarantee of automatic activation.
+Twelve sources use Claude's `disable-model-invocation: true`; matching Codex `agents/openai.yaml` sidecars set `allow_implicit_invocation: false`. MCP exposes those skills as explicit prompts, excluding them from model-invocable tools. The portable export preserves metadata and policies, but the standard has no universal explicit-only control: other clients may ignore them. In generated `plugins/<pack>/`, Antigravity adds pack-level quarantine plus explicit-only guardrails in `rules/AGENTS.md`. An eligible skill is a candidate for selection, not a guarantee of automatic activation.
 
 The project's **250-character description limit** is stricter than the specification's 1,024-character maximum. Main-body length guidance supports selective disclosure, not a universal “shorter is better” rule or a 5,000-token hard failure. Preserve essential method, boundaries and checks; move optional worked examples only when discoverable and usable. MCP returns an extracted active prompt, not the whole file or its linked examples automatically.
 
-`registry.json` schema `version: "2.0"` and legacy `standard: "agent-skills-1.0"` are project metadata, not upstream specification versions or certification. GitHub release v3.1.0, plugin version 2.2.0, root npm package version 1.0.0, MCP package version 0.1.0 and portable profile `education-agent-skills-portable-1` identify different artifacts. Do not force them to match or invent an upstream semantic version. Licence scope remains as stated in [LICENSE](../LICENSE); this profile does not relicense software or third-party sources.
+`registry.json` schema `version: "2.0"` and legacy `standard: "agent-skills-1.0"` are project metadata, not upstream specification versions or certification. Multi-platform plugin bundles in `plugin-catalog.json` (currently `3.2.0`), GitHub releases (historical `v3.1.0` shipped legacy plugin `2.2.0`), root npm package version `1.0.0`, MCP package version `0.1.0` and portable profile `education-agent-skills-portable-1` identify different artifacts. Do not force them to match or invent an upstream semantic version. Licence scope remains as stated in [LICENSE](../LICENSE); this profile does not relicense software or third-party sources.
 
 ---
 

@@ -1,0 +1,22 @@
+{
+  "name": "edu-history",
+  "displayName": "Historical Thinking & Primary Sources",
+  "version": "3.2.0",
+  "description": "10 specialized skills grounded in historical thinking research: evaluating central historical questions, curating and adapting primary sources, modelling sourcing/corroboration/contextualisation, and building document-based lessons.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "history",
+    "historical-thinking",
+    "primary-sources",
+    "social-studies",
+    "document-based-questions"
+  ],
+  "icon": "./assets/icon.png"
+}

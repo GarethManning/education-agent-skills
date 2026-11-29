@@ -11,3 +11,6 @@ __pycache__/
 
 # Isolated maintainer validation environment.
 .venv-standard/
+
+# Ephemeral local eval traces and HTML reports (canonical eval specs stay under evals/).
+evals/results/

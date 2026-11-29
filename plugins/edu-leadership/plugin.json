@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "edu-leadership",
+  "displayName": "Leadership, PD & Curriculum Alignment",
+  "version": "3.2.0",
+  "description": "14 evidence-based skills for curriculum leads, coaches, and school leaders: active PD workshops, non-judgemental observation look-fors, Lesson Study, statutory coverage audits, framework crosswalks, KUD authoring, and a wellbeing/SEL-calibrated 7-role panel review.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "school-leadership",
+    "professional-development",
+    "instructional-coaching",
+    "curriculum-alignment"
+  ],
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Design a 90-minute active staff workshop on [retrieval practice / formative questioning] that avoids passive slides and gets teachers practising real moves.",
+    "Build a non-judgemental peer observation protocol with clear look-fors and a coaching conversation guide focused on [checking for understanding].",
+    "Compare our school curriculum framework against [national statutory standards] to produce a coverage audit and flag genuine gaps."
+  ]
+}

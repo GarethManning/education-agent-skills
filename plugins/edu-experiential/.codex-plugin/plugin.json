@@ -1,0 +1,41 @@
+{
+  "name": "edu-experiential",
+  "version": "3.2.0",
+  "description": "19 evidence-grounded skills spanning global pedagogies (variation theory, CPA sequences, culturally responsive and phenomenon-based design), outdoor/ecological inquiry, and Montessori environments and work cycles.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "montessori",
+    "experiential-learning",
+    "place-based",
+    "culturally-responsive",
+    "outdoor-learning"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Global, Nature & Montessori Pedagogy",
+    "shortDescription": "Variation theory, CPA maths, culturally responsive teaching, outdoor inquiry, Reggio, and Montessori",
+    "longDescription": "19 evidence-grounded skills spanning global pedagogies (variation theory, CPA sequences, culturally responsive and phenomenon-based design), outdoor/ecological inquiry, and Montessori environments and work cycles.",
+    "developerName": "Gareth Manning",
+    "category": "Education",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/GarethManning/education-agent-skills",
+    "defaultPrompt": [
+      "Design a 4-week inquiry unit anchored in [our local river / school garden] that embeds [Year 6 science and geography] goals.",
+      "Create a Concrete-Pictorial-Abstract sequence (or Montessori three-part lesson) to help [ages 7-9] grasp [equivalent fractions / place value].",
+      "Check this [Grade 8] performance task for hidden cultural assumptions and adapt it for a linguistically and culturally diverse international class."
+    ],
+    "brandColor": "#2B583E",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

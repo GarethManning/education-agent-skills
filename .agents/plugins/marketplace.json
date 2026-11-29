@@ -1,11 +1,14 @@
 {
   "name": "education-agent-skills",
+  "interface": {
+    "displayName": "Education Agent Skills"
+  },
   "plugins": [
     {
-      "name": "education-agent-skills",
+      "name": "educator-toolkit",
       "source": {
         "source": "local",
-        "path": "./"
+        "path": "./plugins/educator-toolkit"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -13,8 +16,168 @@
       },
       "category": "Education",
       "interface": {
-        "displayName": "Education Agent Skills",
-        "shortDescription": "165 evidence-based skills for curriculum design, lesson planning, and assessment"
+        "displayName": "Evidence-Based Teaching & Curriculum",
+        "shortDescription": "Start here: lesson & unit design, rubrics, UDL, EAL, AI literacy, leadership & curriculum — 152 research-grounded skills in 1 plugin"
+      }
+    },
+    {
+      "name": "edu-core",
+      "source": {
+        "source": "local",
+        "path": "./plugins/edu-core"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education",
+      "interface": {
+        "displayName": "Classroom Teaching & Assessment",
+        "shortDescription": "Start here: lesson design, backwards planning, rubrics, spacing, retrieval, and explicit instruction"
+      }
+    },
+    {
+      "name": "edu-literacy",
+      "source": {
+        "source": "local",
+        "path": "./plugins/edu-literacy"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education",
+      "interface": {
+        "displayName": "Literacy, EAL & Classroom Discourse",
+        "shortDescription": "Disciplinary writing, reading, media literacy, EAL language scaffolds, questioning, and discussion protocols"
+      }
+    },
+    {
+      "name": "edu-inclusion",
+      "source": {
+        "source": "local",
+        "path": "./plugins/edu-inclusion"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education",
+      "interface": {
+        "displayName": "Inclusion, Wellbeing & Self-Regulation",
+        "shortDescription": "UDL barrier removal, student motivation, belonging, restorative routines, and self-regulated learning"
+      }
+    },
+    {
+      "name": "edu-ai",
+      "source": {
+        "source": "local",
+        "path": "./plugins/edu-ai"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education",
+      "interface": {
+        "displayName": "AI Literacy & AI Learning Design",
+        "shortDescription": "Assignment AI boundaries, hallucination audits, adaptive hints, worked examples, and tutoring design"
+      }
+    },
+    {
+      "name": "edu-experiential",
+      "source": {
+        "source": "local",
+        "path": "./plugins/edu-experiential"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education",
+      "interface": {
+        "displayName": "Global, Nature & Montessori Pedagogy",
+        "shortDescription": "Variation theory, CPA maths, culturally responsive teaching, outdoor inquiry, Reggio, and Montessori"
+      }
+    },
+    {
+      "name": "edu-leadership",
+      "source": {
+        "source": "local",
+        "path": "./plugins/edu-leadership"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education",
+      "interface": {
+        "displayName": "Leadership, PD & Curriculum Alignment",
+        "shortDescription": "Active staff PD, coaching, Lesson Study, statutory audits, crosswalks, KUD charts, and SEL panel review"
+      }
+    },
+    {
+      "name": "edu-history",
+      "source": {
+        "source": "local",
+        "path": "./plugins/edu-history"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education",
+      "interface": {
+        "displayName": "Historical Thinking & Primary Sources",
+        "shortDescription": "Sourcing, corroboration, contextualisation, close reading, source adaptation, and document-based lessons"
+      }
+    },
+    {
+      "name": "edu-systems",
+      "source": {
+        "source": "local",
+        "path": "./plugins/edu-systems"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education",
+      "interface": {
+        "displayName": "Systems, Orchestrators & Original Frameworks",
+        "shortDescription": "Opt-in: systems thinking, SEEDS, H3Uni Three Horizons, Manning competency bands, and 5 pathway orchestrators"
+      }
+    },
+    {
+      "name": "edu-student",
+      "source": {
+        "source": "local",
+        "path": "./plugins/edu-student"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education",
+      "interface": {
+        "displayName": "Student Study Coach (Learner Mode)",
+        "shortDescription": "Standalone learner mode ONLY: retrieve-first gates, progressive hints, error coaching, and unassisted checks"
+      }
+    },
+    {
+      "name": "education-agent-skills",
+      "source": {
+        "source": "local",
+        "path": "./plugins/education-agent-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education",
+      "interface": {
+        "displayName": "Education Agent Skills (Complete Bundle)",
+        "shortDescription": "Complete all-in-one bundle (all 165 skills / 20 domains) for v3.1.0 compatibility. Everyday teachers: use educator-toolkit."
       }
     }
   ]

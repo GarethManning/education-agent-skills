@@ -1,0 +1,23 @@
+{
+  "name": "edu-student",
+  "displayName": "Student Study Coach (Learner Mode)",
+  "version": "3.2.0",
+  "description": "Standalone learner-facing study partner (13 Domain-20 skills). Protects desirable difficulty with retrieve-first gates, explain-first checks, graduated hints, confidence calibration, and unassisted readiness checks. Install ONLY in a separate learner workspace.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "study-coach",
+    "student-learning",
+    "retrieval-practice",
+    "socratic-tutor",
+    "desirable-difficulty"
+  ],
+  "icon": "./assets/icon.png",
+  "hooks": "./.claude-plugin/hooks.json"
+}

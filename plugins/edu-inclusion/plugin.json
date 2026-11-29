@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "edu-inclusion",
+  "displayName": "Inclusion, Wellbeing & Self-Regulation",
+  "version": "3.2.0",
+  "description": "20 evidence-based skills for Universal Design for Learning (UDL), classroom belonging, motivation diagnostics, restorative and trauma-informed routines, and metacognitive self-regulation scaffolds.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "udl",
+    "inclusive-design",
+    "wellbeing",
+    "motivation",
+    "self-regulated-learning"
+  ],
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Audit my lesson plan for hidden access barriers and recommend the single highest-impact UDL change without lowering expectations.",
+    "My [Year 8] students are disengaged and giving up quickly on [independent tasks] — diagnose what is blocking motivation and redesign the task.",
+    "Build a short goal-setting, self-monitoring, and error-analysis routine so my [Grade 10] class learns to plan and check their own work."
+  ]
+}

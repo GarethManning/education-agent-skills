@@ -62,10 +62,13 @@ class LibraryExport(unittest.TestCase):
                 self.assertFalse(sidecar.exists())
                 self.assertFalse(portable.exists())
         self.assertEqual(len(explicit), 12)
-        manifest = json.loads((ROOT / ".codex-plugin/plugin.json").read_text())
-        self.assertEqual(set(manifest["skills"]), {"./" + str(p.relative_to(ROOT)) for p in (ROOT / "skills").iterdir() if p.is_dir()})
+        manifest = json.loads((ROOT / "plugins/education-agent-skills/.codex-plugin/plugin.json").read_text())
+        self.assertEqual(manifest["skills"], "./skills/")
+        self.assertEqual(len(list((ROOT / "plugins/education-agent-skills/skills").glob("*/SKILL.md"))), 165)
         marketplace = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
-        self.assertEqual(marketplace["plugins"][0]["source"]["path"], "./")
+        paths = {p["name"]: p["source"]["path"] for p in marketplace["plugins"]}
+        self.assertEqual(paths["education-agent-skills"], "./plugins/education-agent-skills")
+        self.assertEqual(paths["edu-core"], "./plugins/edu-core")
 
     def test_standalone_copy_outside_repository(self):
         with tempfile.TemporaryDirectory() as temp:

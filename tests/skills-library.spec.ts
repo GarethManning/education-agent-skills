@@ -5,8 +5,10 @@ import * as yaml from "yaml";
 
 const SKILLS_DIR = path.join(__dirname, "..", "skills");
 const REGISTRY_PATH = path.join(__dirname, "..", "registry.json");
-const PLUGIN_PATH = path.join(__dirname, "..", ".claude-plugin", "plugin.json");
-const CODEX_PLUGIN_PATH = path.join(__dirname, "..", ".codex-plugin", "plugin.json");
+const CATALOG_PATH = path.join(__dirname, "..", "plugin-catalog.json");
+const CLAUDE_MARKETPLACE_PATH = path.join(__dirname, "..", ".claude-plugin", "marketplace.json");
+const CODEX_MARKETPLACE_PATH = path.join(__dirname, "..", ".agents", "plugins", "marketplace.json");
+const PLUGINS_DIR = path.join(__dirname, "..", "plugins");
 const BUNDLED_SKILLS_PATH = path.join(__dirname, "..", "mcp-server", "src", "skills.json");
 
 // Helper: collect all SKILL.md paths
@@ -199,55 +201,68 @@ test.describe("Bundled MCP invariants", () => {
 });
 
 test.describe("Plugin Manifest Validation", () => {
-  let plugin: {
-    name: string;
-    display_name: string;
-    version: string;
-    skills: string[];
-    license: string;
+  let catalog: {
+    marketplace: { name: string; version: string; license: string };
+    packs: Array<{ name: string; kind: string; domains: string[]; displayName: string }>;
   };
 
   test.beforeAll(() => {
-    const content = fs.readFileSync(PLUGIN_PATH, "utf-8");
-    plugin = JSON.parse(content);
+    catalog = JSON.parse(fs.readFileSync(CATALOG_PATH, "utf-8"));
   });
 
-  test("plugin.json is valid JSON", () => {
-    expect(plugin.name).toBe("education-agent-skills");
-    expect(plugin.version).toBe("2.2.0");
+  test("root marketplaces stay in lockstep with plugin-catalog.json", () => {
+    const claudeMp = JSON.parse(fs.readFileSync(CLAUDE_MARKETPLACE_PATH, "utf-8"));
+    const codexMp = JSON.parse(fs.readFileSync(CODEX_MARKETPLACE_PATH, "utf-8"));
+    const expectedNames = catalog.packs.map((p) => p.name);
+
+    expect(claudeMp.name).toBe(catalog.marketplace.name);
+    expect(codexMp.name).toBe(catalog.marketplace.name);
+    expect(claudeMp.metadata.version).toBe(catalog.marketplace.version);
+    expect(claudeMp.plugins.map((p: { name: string }) => p.name)).toEqual(expectedNames);
+    expect(codexMp.plugins.map((p: { name: string }) => p.name)).toEqual(expectedNames);
+    expect(expectedNames[0]).toBe("educator-toolkit");
+    expect(expectedNames[1]).toBe("edu-core");
+    expect(expectedNames[expectedNames.length - 1]).toBe("education-agent-skills");
+    expect(fs.existsSync(path.join(__dirname, "..", ".claude-plugin", "plugin.json"))).toBe(false);
+    expect(fs.existsSync(path.join(__dirname, "..", ".codex-plugin", "plugin.json"))).toBe(false);
   });
 
-  // Claude Code and Codex scan only one directory level deep, while skills are
-  // nested two levels deep (skills/<domain>/<skill>/SKILL.md). The `skills`
-  // field must therefore be an explicit array of every domain folder, not the
-  // bare "./skills/" root (which would discover zero skills).
-  test("plugin.json skills field lists every domain folder", () => {
-    const domainsOnDisk = fs
-      .readdirSync(SKILLS_DIR)
-      .filter((d) => fs.statSync(path.join(SKILLS_DIR, d)).isDirectory())
-      .map((d) => `./skills/${d}`)
-      .sort();
+  test("modular plugins partition all 165 skills with flat discovery across all 4 platforms", () => {
+    const seen = new Set<string>();
+    const canonicalCount = getAllSkillPaths().length;
 
-    expect(Array.isArray(plugin.skills)).toBe(true);
-    expect([...plugin.skills].sort()).toEqual(domainsOnDisk);
+    for (const pack of catalog.packs) {
+      const packDir = path.join(PLUGINS_DIR, pack.name);
+      const agy = JSON.parse(fs.readFileSync(path.join(packDir, "plugin.json"), "utf-8"));
+      const claude = JSON.parse(fs.readFileSync(path.join(packDir, ".claude-plugin", "plugin.json"), "utf-8"));
+      const codex = JSON.parse(fs.readFileSync(path.join(packDir, ".codex-plugin", "plugin.json"), "utf-8"));
 
-    for (const entry of plugin.skills) {
-      const skillsDir = path.join(__dirname, "..", entry);
-      expect(fs.existsSync(skillsDir)).toBe(true);
-      expect(fs.statSync(skillsDir).isDirectory()).toBe(true);
+      expect(agy.name).toBe(pack.name);
+      expect(claude.name).toBe(pack.name);
+      expect(codex.name).toBe(pack.name);
+      expect(agy.version).toBe(catalog.marketplace.version);
+      expect(claude.version).toBe(catalog.marketplace.version);
+      expect(codex.version).toBe(catalog.marketplace.version);
+      expect(claude.displayName).toBe(pack.displayName);
+      expect(claude.license).toBe("CC-BY-SA-4.0");
+      expect(codex.skills).toBe("./skills/");
+      expect(fs.existsSync(path.join(packDir, "assets", "icon.png"))).toBe(true);
+
+      const packSkills = fs
+        .readdirSync(path.join(packDir, "skills"))
+        .filter((s) => fs.existsSync(path.join(packDir, "skills", s, "SKILL.md")));
+
+      if (pack.kind === "modular") {
+        for (const s of packSkills) {
+          expect(seen.has(s)).toBe(false);
+          seen.add(s);
+        }
+      } else if (pack.name === "education-agent-skills") {
+        expect(packSkills).toHaveLength(canonicalCount);
+      }
     }
-  });
 
-  // The Codex manifest must stay in lockstep with the Claude manifest so the
-  // same domain folders load on both surfaces (see CONTRIBUTING.md governance).
-  test("codex plugin.json skills field matches the claude manifest", () => {
-    const codex = JSON.parse(fs.readFileSync(CODEX_PLUGIN_PATH, "utf-8"));
-    expect(Array.isArray(codex.skills)).toBe(true);
-    expect([...codex.skills].sort()).toEqual([...plugin.skills].sort());
-  });
-
-  test("plugin.json has correct license", () => {
-    expect(plugin.license).toBe("CC BY-SA 4.0");
+    expect(seen.size).toBe(canonicalCount);
   });
 });
 

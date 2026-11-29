@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "edu-core",
+  "displayName": "Classroom Teaching & Assessment",
+  "version": "3.2.0",
+  "description": "Start-here pack for classroom teachers and university lecturers: 26 Strong/Moderate evidence-based skills covering backwards design, rubrics, assessment validity, explicit instruction, cognitive load, spacing, and retrieval practice.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "teaching",
+    "lesson-planning",
+    "assessment",
+    "rubrics",
+    "learning-science",
+    "explicit-instruction"
+  ],
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Plan a 6-week unit on [cells / fractions / the Cold War] for [Year 9], with a spaced retrieval schedule and quick quiz starters.",
+    "Build a clear assessment rubric for [a persuasive essay / science lab report] for [Year 7], and check that it actually measures my learning goal.",
+    "Design a 45-minute lesson introducing [linear equations / photosynthesis] with teacher modelling, guided practice, and checks for understanding."
+  ]
+}

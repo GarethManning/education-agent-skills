@@ -1,7 +1,7 @@
 # Education Agent Skills Library — Claude Code Entry Point
 
 ## What this is
-165 evidence-based education skills across 20 domains for curriculum design, lesson planning, assessment, and student-facing AI learning support. CC BY-SA 4.0. Works in Claude Code, Claude.ai (via MCP), OpenAI Codex, and Hermes Agent. Includes local/self-hosted MCP source, a CoWork plugin (.claude-plugin/), a Codex plugin (.codex-plugin/), a portable Agent Skills download and Hermes selected-install guidance. The library-operated public MCP service is retiring with v3.1.0; public signup is no longer offered.
+165 evidence-based education skills across 20 domains for curriculum design, lesson planning, assessment, and student-facing AI learning support. CC BY-SA 4.0. Packaged as modular multi-platform plugins (`plugins/<pack>/` generated from `plugin-catalog.json`) for Antigravity, Claude/CoWork, Claude Code, and OpenAI Codex, plus local/self-hosted MCP source, a portable Agent Skills download, and Hermes selected-install guidance. The library-operated public MCP service retired with v3.1.0; public signup is no longer offered.
 
 ## Stack
 TypeScript (77.9%), Python (16.7%). Playwright for testing. Skills are structured markdown (SKILL.md) with YAML frontmatter. MCP server in mcp-server/ subdirectory. CI via GitHub Actions.
@@ -18,11 +18,12 @@ TypeScript (77.9%), Python (16.7%). Playwright for testing. Skills are structure
 6. EXCLUSIONS.md — what was deliberately excluded and why
 
 ## Critical build workflow
-After adding or editing ANY skill, these three steps are mandatory before committing:
-1. `python3 scripts/generate-registry.py` — regenerates registry.json
-2. `cd mcp-server && npm run bundle-skills && cd ..` — rebuilds mcp-server/src/skills.json
-3. Stage all three files: the SKILL.md, registry.json, AND mcp-server/src/skills.json
-CI will fail if the bundle is out of sync with the skills. The MCP server serves a pre-built snapshot — unbundled changes will NOT appear on the live server even after Vercel redeploy.
+After adding or editing ANY skill, these four steps are mandatory before committing:
+1. `python3 scripts/generate-registry.py` — regenerates `registry.json`
+2. `cd mcp-server && npm run bundle-skills && cd ..` — rebuilds `mcp-server/src/skills.json`
+3. `python3 scripts/build-plugins.py` — rebuilds `plugins/` and both root `marketplace.json` files
+4. Stage canonical `SKILL.md`, `registry.json`, `mcp-server/src/skills.json`, `plugins/`, `.claude-plugin/marketplace.json`, and `.agents/plugins/marketplace.json`
+CI will fail if any generated view is out of sync with canonical `skills/`.
 
 ## 20 domains
 ai-learning-science, ai-literacy, curriculum-alignment, curriculum-assessment, eal-language-development, environmental-experiential-learning, explicit-instruction, global-cross-cultural-pedagogies, historical-thinking, inclusive-design, literacy-critical-thinking, memory-learning-science, montessori-alternative-approaches, original-frameworks, professional-learning, questioning-discussion, self-regulated-learning, student-learning, systems-thinking, wellbeing-motivation-agency

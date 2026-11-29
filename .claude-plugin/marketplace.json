@@ -5,18 +5,329 @@
     "url": "https://github.com/GarethManning"
   },
   "metadata": {
-    "description": "165 evidence-based pedagogical skills for educators. Curriculum design, assessment, learning science, wellbeing, professional learning, historical thinking, and more.",
-    "version": "2.1.0"
+    "description": "165 evidence-based pedagogical skills packaged as Evidence-Based Teaching & Curriculum (educator-toolkit: 1 plugin with 8 specialty routers -> 152 educator skills), 8 optional modular educator packs, 1 isolated Student Study Coach (edu-student), and the complete 165-skill compatibility bundle.",
+    "version": "3.2.0"
   },
   "plugins": [
     {
-      "name": "education-agent-skills",
-      "description": "Evidence-based pedagogical skills covering curriculum design, assessment, learning science, student wellbeing, and professional learning.",
-      "version": "2.1.0",
+      "name": "educator-toolkit",
+      "description": "All-in-one evidence-based teaching and curriculum plugin for K-12 teachers, university lecturers, and school leaders: 8 lightweight specialty routers (~536 tokens) and 4 specialist agents loading any of 152 canonical educator skills on demand from references/ (Domains 1-19), keeping Student Study Coach (edu-student) strictly separate.",
+      "version": "3.2.0",
       "author": {
-        "name": "Gareth Manning"
+        "name": "Gareth Manning",
+        "url": "https://github.com/GarethManning"
       },
-      "source": "./"
+      "homepage": "https://github.com/GarethManning/education-agent-skills",
+      "repository": "https://github.com/GarethManning/education-agent-skills",
+      "license": "CC-BY-SA-4.0",
+      "keywords": [
+        "education",
+        "teaching",
+        "lesson-planning",
+        "curriculum",
+        "assessment",
+        "rubrics",
+        "udl",
+        "learning-science",
+        "teacher",
+        "pedagogy"
+      ],
+      "category": "education",
+      "tags": [
+        "education",
+        "start-here",
+        "teaching",
+        "lesson-planning",
+        "assessment",
+        "curriculum",
+        "udl"
+      ],
+      "source": "./plugins/educator-toolkit"
+    },
+    {
+      "name": "edu-core",
+      "description": "Start-here pack for classroom teachers and university lecturers: 26 Strong/Moderate evidence-based skills covering backwards design, rubrics, assessment validity, explicit instruction, cognitive load, spacing, and retrieval practice.",
+      "version": "3.2.0",
+      "author": {
+        "name": "Gareth Manning",
+        "url": "https://github.com/GarethManning"
+      },
+      "homepage": "https://github.com/GarethManning/education-agent-skills",
+      "repository": "https://github.com/GarethManning/education-agent-skills",
+      "license": "CC-BY-SA-4.0",
+      "keywords": [
+        "education",
+        "teaching",
+        "lesson-planning",
+        "assessment",
+        "rubrics",
+        "learning-science",
+        "explicit-instruction"
+      ],
+      "category": "education",
+      "tags": [
+        "education",
+        "start-here",
+        "teaching",
+        "assessment",
+        "learning-science"
+      ],
+      "source": "./plugins/edu-core"
+    },
+    {
+      "name": "edu-literacy",
+      "description": "17 evidence-based skills for disciplinary reading and writing, critical media evaluation, EAL/D vocabulary and sentence frames, hinge questions, Socratic seminars, and dialogic classroom talk.",
+      "version": "3.2.0",
+      "author": {
+        "name": "Gareth Manning",
+        "url": "https://github.com/GarethManning"
+      },
+      "homepage": "https://github.com/GarethManning/education-agent-skills",
+      "repository": "https://github.com/GarethManning/education-agent-skills",
+      "license": "CC-BY-SA-4.0",
+      "keywords": [
+        "education",
+        "literacy",
+        "writing",
+        "eal",
+        "ell",
+        "questioning",
+        "socratic-dialogue"
+      ],
+      "category": "education",
+      "tags": [
+        "education",
+        "literacy",
+        "eal",
+        "questioning",
+        "discussion"
+      ],
+      "source": "./plugins/edu-literacy"
+    },
+    {
+      "name": "edu-inclusion",
+      "description": "20 evidence-based skills for Universal Design for Learning (UDL), classroom belonging, motivation diagnostics, restorative and trauma-informed routines, and metacognitive self-regulation scaffolds.",
+      "version": "3.2.0",
+      "author": {
+        "name": "Gareth Manning",
+        "url": "https://github.com/GarethManning"
+      },
+      "homepage": "https://github.com/GarethManning/education-agent-skills",
+      "repository": "https://github.com/GarethManning/education-agent-skills",
+      "license": "CC-BY-SA-4.0",
+      "keywords": [
+        "education",
+        "udl",
+        "inclusive-design",
+        "wellbeing",
+        "motivation",
+        "self-regulated-learning"
+      ],
+      "category": "education",
+      "tags": [
+        "education",
+        "inclusion",
+        "udl",
+        "wellbeing",
+        "metacognition"
+      ],
+      "source": "./plugins/edu-inclusion"
+    },
+    {
+      "name": "edu-ai",
+      "description": "21 evidence-based skills bridging classroom AI literacy (assignment boundaries, output audits, hallucination checks) and AI learning science (adaptive hints, digital worked examples, feedback design, tutoring dialogues).",
+      "version": "3.2.0",
+      "author": {
+        "name": "Gareth Manning",
+        "url": "https://github.com/GarethManning"
+      },
+      "homepage": "https://github.com/GarethManning/education-agent-skills",
+      "repository": "https://github.com/GarethManning/education-agent-skills",
+      "license": "CC-BY-SA-4.0",
+      "keywords": [
+        "education",
+        "ai-literacy",
+        "edtech",
+        "intelligent-tutoring",
+        "adaptive-learning",
+        "learning-science"
+      ],
+      "category": "education",
+      "tags": [
+        "education",
+        "ai-literacy",
+        "ai-learning-science",
+        "edtech"
+      ],
+      "source": "./plugins/edu-ai"
+    },
+    {
+      "name": "edu-experiential",
+      "description": "19 evidence-grounded skills spanning global pedagogies (variation theory, CPA sequences, culturally responsive and phenomenon-based design), outdoor/ecological inquiry, and Montessori environments and work cycles.",
+      "version": "3.2.0",
+      "author": {
+        "name": "Gareth Manning",
+        "url": "https://github.com/GarethManning"
+      },
+      "homepage": "https://github.com/GarethManning/education-agent-skills",
+      "repository": "https://github.com/GarethManning/education-agent-skills",
+      "license": "CC-BY-SA-4.0",
+      "keywords": [
+        "education",
+        "montessori",
+        "experiential-learning",
+        "place-based",
+        "culturally-responsive",
+        "outdoor-learning"
+      ],
+      "category": "education",
+      "tags": [
+        "education",
+        "global-pedagogy",
+        "experiential",
+        "montessori",
+        "outdoor"
+      ],
+      "source": "./plugins/edu-experiential"
+    },
+    {
+      "name": "edu-leadership",
+      "description": "14 evidence-based skills for curriculum leads, coaches, and school leaders: active PD workshops, non-judgemental observation look-fors, Lesson Study, statutory coverage audits, framework crosswalks, KUD authoring, and a wellbeing/SEL-calibrated 7-role panel review.",
+      "version": "3.2.0",
+      "author": {
+        "name": "Gareth Manning",
+        "url": "https://github.com/GarethManning"
+      },
+      "homepage": "https://github.com/GarethManning/education-agent-skills",
+      "repository": "https://github.com/GarethManning/education-agent-skills",
+      "license": "CC-BY-SA-4.0",
+      "keywords": [
+        "education",
+        "school-leadership",
+        "professional-development",
+        "instructional-coaching",
+        "curriculum-alignment"
+      ],
+      "category": "education",
+      "tags": [
+        "education",
+        "leadership",
+        "professional-learning",
+        "curriculum-alignment"
+      ],
+      "source": "./plugins/edu-leadership"
+    },
+    {
+      "name": "edu-history",
+      "description": "10 specialized skills grounded in historical thinking research: evaluating central historical questions, curating and adapting primary sources, modelling sourcing/corroboration/contextualisation, and building document-based lessons.",
+      "version": "3.2.0",
+      "author": {
+        "name": "Gareth Manning",
+        "url": "https://github.com/GarethManning"
+      },
+      "homepage": "https://github.com/GarethManning/education-agent-skills",
+      "repository": "https://github.com/GarethManning/education-agent-skills",
+      "license": "CC-BY-SA-4.0",
+      "keywords": [
+        "education",
+        "history",
+        "historical-thinking",
+        "primary-sources",
+        "social-studies",
+        "document-based-questions"
+      ],
+      "category": "education",
+      "tags": [
+        "education",
+        "history",
+        "primary-sources",
+        "humanities"
+      ],
+      "source": "./plugins/edu-history"
+    },
+    {
+      "name": "edu-systems",
+      "description": "Opt-in pack of 25 systems-thinking and Original practitioner & Emerging frameworks: systems icebergs, mental models, H3Uni Three Horizons, SEEDS regenerative inquiry, Manning competency bands/rubrics, and 5 multi-skill pathway orchestrators.",
+      "version": "3.2.0",
+      "author": {
+        "name": "Gareth Manning",
+        "url": "https://github.com/GarethManning"
+      },
+      "homepage": "https://github.com/GarethManning/education-agent-skills",
+      "repository": "https://github.com/GarethManning/education-agent-skills",
+      "license": "CC-BY-SA-4.0",
+      "keywords": [
+        "education",
+        "systems-thinking",
+        "original-frameworks",
+        "competency-based",
+        "regenerative-education",
+        "orchestration"
+      ],
+      "category": "education",
+      "tags": [
+        "education",
+        "systems-thinking",
+        "original-frameworks",
+        "opt-in",
+        "orchestrators"
+      ],
+      "source": "./plugins/edu-systems"
+    },
+    {
+      "name": "edu-student",
+      "description": "Standalone learner-facing study partner (13 Domain-20 skills). Protects desirable difficulty with retrieve-first gates, explain-first checks, graduated hints, confidence calibration, and unassisted readiness checks. Install ONLY in a separate learner workspace.",
+      "version": "3.2.0",
+      "author": {
+        "name": "Gareth Manning",
+        "url": "https://github.com/GarethManning"
+      },
+      "homepage": "https://github.com/GarethManning/education-agent-skills",
+      "repository": "https://github.com/GarethManning/education-agent-skills",
+      "license": "CC-BY-SA-4.0",
+      "keywords": [
+        "education",
+        "study-coach",
+        "student-learning",
+        "retrieval-practice",
+        "socratic-tutor",
+        "desirable-difficulty"
+      ],
+      "category": "education",
+      "tags": [
+        "education",
+        "student-mode",
+        "study-coach",
+        "standalone"
+      ],
+      "source": "./plugins/edu-student"
+    },
+    {
+      "name": "education-agent-skills",
+      "description": "Complete all-in-one bundle containing all 165 skills across all 20 domains (including student-facing Domain 20). Retained for full backwards compatibility with v3.1.0 installs and offline mirrors — everyday educators should prefer educator-toolkit (or optional modular packs) for a ~6x lighter context footprint and strict Student Study Coach separation.",
+      "version": "3.2.0",
+      "author": {
+        "name": "Gareth Manning",
+        "url": "https://github.com/GarethManning"
+      },
+      "homepage": "https://github.com/GarethManning/education-agent-skills",
+      "repository": "https://github.com/GarethManning/education-agent-skills",
+      "license": "CC-BY-SA-4.0",
+      "keywords": [
+        "education",
+        "pedagogy",
+        "curriculum",
+        "assessment",
+        "learning-science",
+        "archive"
+      ],
+      "category": "education",
+      "tags": [
+        "education",
+        "complete-archive",
+        "legacy"
+      ],
+      "source": "./plugins/education-agent-skills"
     }
   ]
 }

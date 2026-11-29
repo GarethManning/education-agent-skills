@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "marketplace": {
+    "name": "education-agent-skills",
+    "displayName": "Education Agent Skills",
+    "version": "3.2.0",
+    "description": "165 evidence-based pedagogical skills packaged as Evidence-Based Teaching & Curriculum (educator-toolkit: 1 plugin with 8 specialty routers -> 152 educator skills), 8 optional modular educator packs, 1 isolated Student Study Coach (edu-student), and the complete 165-skill compatibility bundle.",
+    "owner": {
+      "name": "Gareth Manning",
+      "url": "https://github.com/GarethManning"
+    },
+    "homepage": "https://github.com/GarethManning/education-agent-skills",
+    "repository": "https://github.com/GarethManning/education-agent-skills",
+    "license": "CC-BY-SA-4.0",
+    "github_repo": "GarethManning/education-agent-skills"
+  },
+  "defaults": {
+    "category": "Education",
+    "claude_category": "education",
+    "codex_capabilities": ["Interactive", "Write"],
+    "codex_policy": {
+      "installation": "AVAILABLE",
+      "authentication": "ON_INSTALL"
+    },
+    "max_skill_body_bytes": 24000,
+    "max_rules_bytes": 2000
+  },
+  "packs": [
+    {
+      "name": "educator-toolkit",
+      "kind": "suite",
+      "band": "educator",
+      "recommended": true,
+      "displayName": "Evidence-Based Teaching & Curriculum",
+      "shortDescription": "Start here: lesson & unit design, rubrics, UDL, EAL, AI literacy, leadership & curriculum — 152 research-grounded skills in 1 plugin",
+      "description": "All-in-one evidence-based teaching and curriculum plugin for K-12 teachers, university lecturers, and school leaders: 8 lightweight specialty routers (~536 tokens) and 4 specialist agents loading any of 152 canonical educator skills on demand from references/ (Domains 1-19), keeping Student Study Coach (edu-student) strictly separate.",
+      "domains": [
+        "memory-learning-science",
+        "explicit-instruction",
+        "curriculum-assessment",
+        "literacy-critical-thinking",
+        "eal-language-development",
+        "questioning-discussion",
+        "inclusive-design",
+        "wellbeing-motivation-agency",
+        "self-regulated-learning",
+        "ai-learning-science",
+        "ai-literacy",
+        "global-cross-cultural-pedagogies",
+        "environmental-experiential-learning",
+        "montessori-alternative-approaches",
+        "professional-learning",
+        "curriculum-alignment",
+        "historical-thinking",
+        "systems-thinking",
+        "original-frameworks"
+      ],
+      "routers": [
+        {
+          "name": "classroom-teaching-assessment",
+          "sourcePack": "edu-core",
+          "description": "Classroom teaching, lesson/unit design, backwards planning, rubrics, validity, explicit instruction, cognitive load, spacing, retrieval, differentiation, and debunking VAK/learning-styles or Dale's Pyramid requests (26 skills)."
+        },
+        {
+          "name": "literacy-eal-discourse",
+          "sourcePack": "edu-literacy",
+          "description": "Disciplinary reading and writing, critical thinking, media literacy, EAL/D vocabulary tiers and sentence frames, hinge questions, Socratic seminars, and dialogic classroom talk across any subject (17 skills)."
+        },
+        {
+          "name": "inclusion-wellbeing-srl",
+          "sourcePack": "edu-inclusion",
+          "description": "Universal Design for Learning (UDL) barrier audits/options, belonging, motivation, restorative & trauma-informed routines, self-regulated learning, and non-clinical ADHD/dyslexia/autism/safeguarding boundaries (20 skills)."
+        },
+        {
+          "name": "ai-literacy-learning-design",
+          "sourcePack": "edu-ai",
+          "description": "Classroom AI assignment boundaries, hallucination and source audits, AI literacy lessons, adaptive hint sequences, digital worked examples, automated feedback design, and intelligent tutoring (21 skills)."
+        },
+        {
+          "name": "global-nature-montessori",
+          "sourcePack": "edu-experiential",
+          "description": "Variation theory, CPA mathematics, culturally responsive and phenomenon-based units, outdoor ecological and place-based inquiry, biophilic spaces, Reggio Emilia, and Montessori environments (19 skills)."
+        },
+        {
+          "name": "leadership-pd-curriculum",
+          "sourcePack": "edu-leadership",
+          "description": "Active staff PD workshops, non-judgemental lesson observation, instructional coaching, Lesson Study, statutory curriculum coverage audits, framework crosswalks, KUD charts, and explicit-only panel review (14 skills)."
+        },
+        {
+          "name": "historical-thinking-sources",
+          "sourcePack": "edu-history",
+          "description": "Historical thinking inquiry, central historical questions, primary-source curation and readability adaptation, sourcing, corroboration, contextualisation, close reading, and document-based lessons (10 skills)."
+        },
+        {
+          "name": "systems-orchestrators-frameworks",
+          "sourcePack": "edu-systems",
+          "description": "Systems-thinking icebergs and mental models, H3Uni Three Horizons, SEEDS regenerative inquiry, Manning competency bands/rubrics, and 5 two-phase pathway orchestrators (Original/Emerging frameworks, 25 skills)."
+        }
+      ],
+      "icon_png": "plugin-src/icons/educator-toolkit.png",
+      "icon_svg": "plugin-src/icons/educator-toolkit.svg",
+      "brandColor": "#1B2B44",
+      "keywords": [
+        "education",
+        "teaching",
+        "lesson-planning",
+        "curriculum",
+        "assessment",
+        "rubrics",
+        "udl",
+        "learning-science",
+        "teacher",
+        "pedagogy"
+      ],
+      "tags": ["education", "start-here", "teaching", "lesson-planning", "assessment", "curriculum", "udl"],
+      "suggestedPrompts": [
+        "Plan a 6-week Year 9 science unit on ecosystems with backwards design, spaced retrieval starters, UDL access options, and EAL vocabulary frames.",
+        "Audit my Year 8 history essay task for hidden access barriers, design an assessment rubric, and set clear classroom AI boundaries.",
+        "Design a 90-minute active staff PD workshop on hinge questions and formative checks for understanding with non-judgemental observation look-fors."
+      ],
+      "rules": [
+        "plugin-src/rules/core-evidence.md",
+        "plugin-src/rules/educator-toolkit.md"
+      ],
+      "claude_hooks": "plugin-src/hooks/educator-toolkit.json",
+      "agents": [
+        "plugin-src/agents/suite/unit-architect.md",
+        "plugin-src/agents/suite/inclusion-access-partner.md",
+        "plugin-src/agents/suite/curriculum-panel-reviewer.md",
+        "plugin-src/agents/suite/pathway-orchestrator.md"
+      ],
+      "audience": "Teachers, university lecturers, curriculum leads, and instructional designers (Day-1 primary install covering all 152 educator skills with minimal context overhead)."
+    },
+    {
+      "name": "edu-core",
+      "kind": "modular",
+      "band": "educator",
+      "recommended": true,
+      "displayName": "Classroom Teaching & Assessment",
+      "shortDescription": "Start here: lesson design, backwards planning, rubrics, spacing, retrieval, and explicit instruction",
+      "description": "Start-here pack for classroom teachers and university lecturers: 26 Strong/Moderate evidence-based skills covering backwards design, rubrics, assessment validity, explicit instruction, cognitive load, spacing, and retrieval practice.",
+      "domains": [
+        "memory-learning-science",
+        "explicit-instruction",
+        "curriculum-assessment"
+      ],
+      "icon_png": "plugin-src/icons/edu-core.png",
+      "icon_svg": "plugin-src/icons/edu-core.svg",
+      "brandColor": "#1D4E56",
+      "keywords": [
+        "education",
+        "teaching",
+        "lesson-planning",
+        "assessment",
+        "rubrics",
+        "learning-science",
+        "explicit-instruction"
+      ],
+      "tags": ["education", "start-here", "teaching", "assessment", "learning-science"],
+      "suggestedPrompts": [
+        "Plan a 6-week unit on [cells / fractions / the Cold War] for [Year 9], with a spaced retrieval schedule and quick quiz starters.",
+        "Build a clear assessment rubric for [a persuasive essay / science lab report] for [Year 7], and check that it actually measures my learning goal.",
+        "Design a 45-minute lesson introducing [linear equations / photosynthesis] with teacher modelling, guided practice, and checks for understanding."
+      ],
+      "rules": [
+        "plugin-src/rules/core-evidence.md",
+        "plugin-src/rules/edu-core.md"
+      ],
+      "agents": [
+        "plugin-src/agents/unit-architect.md"
+      ],
+      "audience": "K-12 teachers, university lecturers, and instructional designers (Day-1 starting plugin)."
+    },
+    {
+      "name": "edu-literacy",
+      "kind": "modular",
+      "band": "educator",
+      "displayName": "Literacy, EAL & Classroom Discourse",
+      "shortDescription": "Disciplinary writing, reading, media literacy, EAL language scaffolds, questioning, and discussion protocols",
+      "description": "17 evidence-based skills for disciplinary reading and writing, critical media evaluation, EAL/D vocabulary and sentence frames, hinge questions, Socratic seminars, and dialogic classroom talk.",
+      "domains": [
+        "literacy-critical-thinking",
+        "eal-language-development",
+        "questioning-discussion"
+      ],
+      "icon_png": "plugin-src/icons/edu-literacy.png",
+      "icon_svg": "plugin-src/icons/edu-literacy.svg",
+      "brandColor": "#682B42",
+      "keywords": [
+        "education",
+        "literacy",
+        "writing",
+        "eal",
+        "ell",
+        "questioning",
+        "socratic-dialogue"
+      ],
+      "tags": ["education", "literacy", "eal", "questioning", "discussion"],
+      "suggestedPrompts": [
+        "Pull out the tricky academic vocabulary in this [science / history] text for my EAL learners and write tiered sentence frames for class discussion.",
+        "Create a writing scaffold to help [Grade 9] students structure an evidence-based [lab report / argument essay] without writing it for them.",
+        "Write a mid-lesson hinge question and a 15-minute Socratic discussion sequence to surface misconceptions about [climate feedback loops / theme in Macbeth]."
+      ],
+      "rules": [
+        "plugin-src/rules/core-evidence.md",
+        "plugin-src/rules/edu-literacy.md"
+      ],
+      "agents": [],
+      "audience": "Teachers in any subject (including STEM, humanities, and EAL/D) strengthening classroom questioning, hinge checks, academic vocabulary, and disciplinary writing."
+    },
+    {
+      "name": "edu-inclusion",
+      "kind": "modular",
+      "band": "educator",
+      "displayName": "Inclusion, Wellbeing & Self-Regulation",
+      "shortDescription": "UDL barrier removal, student motivation, belonging, restorative routines, and self-regulated learning",
+      "description": "20 evidence-based skills for Universal Design for Learning (UDL), classroom belonging, motivation diagnostics, restorative and trauma-informed routines, and metacognitive self-regulation scaffolds.",
+      "domains": [
+        "inclusive-design",
+        "wellbeing-motivation-agency",
+        "self-regulated-learning"
+      ],
+      "icon_png": "plugin-src/icons/edu-inclusion.png",
+      "icon_svg": "plugin-src/icons/edu-inclusion.svg",
+      "brandColor": "#9E4738",
+      "keywords": [
+        "education",
+        "udl",
+        "inclusive-design",
+        "wellbeing",
+        "motivation",
+        "self-regulated-learning"
+      ],
+      "tags": ["education", "inclusion", "udl", "wellbeing", "metacognition"],
+      "suggestedPrompts": [
+        "Audit my lesson plan for hidden access barriers and recommend the single highest-impact UDL change without lowering expectations.",
+        "My [Year 8] students are disengaged and giving up quickly on [independent tasks] — diagnose what is blocking motivation and redesign the task.",
+        "Build a short goal-setting, self-monitoring, and error-analysis routine so my [Grade 10] class learns to plan and check their own work."
+      ],
+      "rules": [
+        "plugin-src/rules/core-evidence.md",
+        "plugin-src/rules/edu-inclusion.md"
+      ],
+      "agents": [
+        "plugin-src/agents/inclusion-access-partner.md"
+      ],
+      "audience": "Classroom teachers, SENCO/inclusion leads, pastoral teams, and advisory educators."
+    },
+    {
+      "name": "edu-ai",
+      "kind": "modular",
+      "band": "educator",
+      "displayName": "AI Literacy & AI Learning Design",
+      "shortDescription": "Assignment AI boundaries, hallucination audits, adaptive hints, worked examples, and tutoring design",
+      "description": "21 evidence-based skills bridging classroom AI literacy (assignment boundaries, output audits, hallucination checks) and AI learning science (adaptive hints, digital worked examples, feedback design, tutoring dialogues).",
+      "domains": [
+        "ai-learning-science",
+        "ai-literacy"
+      ],
+      "icon_png": "plugin-src/icons/edu-ai.png",
+      "icon_svg": "plugin-src/icons/edu-ai.svg",
+      "brandColor": "#274878",
+      "keywords": [
+        "education",
+        "ai-literacy",
+        "edtech",
+        "intelligent-tutoring",
+        "adaptive-learning",
+        "learning-science"
+      ],
+      "tags": ["education", "ai-literacy", "ai-learning-science", "edtech"],
+      "suggestedPrompts": [
+        "Review my [Year 11 essay / university case study] — map where AI helps vs. undermines learning and draft a clear student AI policy.",
+        "Design a class activity where [Grade 10] students audit an AI-generated answer on [genetics / climate policy] to spot hallucinations and weak evidence.",
+        "Build a digital worked-example sequence with fading scaffolds and graduated hints for [balancing equations / Python loops] so learners avoid over-reliance."
+      ],
+      "rules": [
+        "plugin-src/rules/core-evidence.md",
+        "plugin-src/rules/edu-ai.md"
+      ],
+      "agents": [],
+      "audience": "Teachers redesigning AI-era assignments, university faculty, and EdTech / AI learning engineers."
+    },
+    {
+      "name": "edu-experiential",
+      "kind": "modular",
+      "band": "educator",
+      "displayName": "Global, Nature & Montessori Pedagogy",
+      "shortDescription": "Variation theory, CPA maths, culturally responsive teaching, outdoor inquiry, Reggio, and Montessori",
+      "description": "19 evidence-grounded skills spanning global pedagogies (variation theory, CPA sequences, culturally responsive and phenomenon-based design), outdoor/ecological inquiry, and Montessori environments and work cycles.",
+      "domains": [
+        "global-cross-cultural-pedagogies",
+        "environmental-experiential-learning",
+        "montessori-alternative-approaches"
+      ],
+      "icon_png": "plugin-src/icons/edu-experiential.png",
+      "icon_svg": "plugin-src/icons/edu-experiential.svg",
+      "brandColor": "#2B583E",
+      "keywords": [
+        "education",
+        "montessori",
+        "experiential-learning",
+        "place-based",
+        "culturally-responsive",
+        "outdoor-learning"
+      ],
+      "tags": ["education", "global-pedagogy", "experiential", "montessori", "outdoor"],
+      "suggestedPrompts": [
+        "Design a 4-week inquiry unit anchored in [our local river / school garden] that embeds [Year 6 science and geography] goals.",
+        "Create a Concrete-Pictorial-Abstract sequence (or Montessori three-part lesson) to help [ages 7-9] grasp [equivalent fractions / place value].",
+        "Check this [Grade 8] performance task for hidden cultural assumptions and adapt it for a linguistically and culturally diverse international class."
+      ],
+      "rules": [
+        "plugin-src/rules/core-evidence.md",
+        "plugin-src/rules/edu-experiential.md"
+      ],
+      "agents": [],
+      "audience": "International, Montessori, Reggio, nature-based, and inquiry-driven educators."
+    },
+    {
+      "name": "edu-leadership",
+      "kind": "modular",
+      "band": "educator",
+      "displayName": "Leadership, PD & Curriculum Alignment",
+      "shortDescription": "Active staff PD, coaching, Lesson Study, statutory audits, crosswalks, KUD charts, and SEL panel review",
+      "description": "14 evidence-based skills for curriculum leads, coaches, and school leaders: active PD workshops, non-judgemental observation look-fors, Lesson Study, statutory coverage audits, framework crosswalks, KUD authoring, and a wellbeing/SEL-calibrated 7-role panel review.",
+      "domains": [
+        "professional-learning",
+        "curriculum-alignment"
+      ],
+      "icon_png": "plugin-src/icons/edu-leadership.png",
+      "icon_svg": "plugin-src/icons/edu-leadership.svg",
+      "brandColor": "#343E48",
+      "keywords": [
+        "education",
+        "school-leadership",
+        "professional-development",
+        "instructional-coaching",
+        "curriculum-alignment"
+      ],
+      "tags": ["education", "leadership", "professional-learning", "curriculum-alignment"],
+      "suggestedPrompts": [
+        "Design a 90-minute active staff workshop on [retrieval practice / formative questioning] that avoids passive slides and gets teachers practising real moves.",
+        "Build a non-judgemental peer observation protocol with clear look-fors and a coaching conversation guide focused on [checking for understanding].",
+        "Compare our school curriculum framework against [national statutory standards] to produce a coverage audit and flag genuine gaps."
+      ],
+      "rules": [
+        "plugin-src/rules/core-evidence.md",
+        "plugin-src/rules/edu-leadership.md"
+      ],
+      "agents": [
+        "plugin-src/agents/curriculum-panel-reviewer.md"
+      ],
+      "audience": "Heads of Department, curriculum directors, instructional coaches, and school leaders."
+    },
+    {
+      "name": "edu-history",
+      "kind": "modular",
+      "band": "educator",
+      "displayName": "Historical Thinking & Primary Sources",
+      "shortDescription": "Sourcing, corroboration, contextualisation, close reading, source adaptation, and document-based lessons",
+      "description": "10 specialized skills grounded in historical thinking research: evaluating central historical questions, curating and adapting primary sources, modelling sourcing/corroboration/contextualisation, and building document-based lessons.",
+      "domains": [
+        "historical-thinking"
+      ],
+      "icon_png": "plugin-src/icons/edu-history.png",
+      "icon_svg": "plugin-src/icons/edu-history.svg",
+      "brandColor": "#5E3A2A",
+      "keywords": [
+        "education",
+        "history",
+        "historical-thinking",
+        "primary-sources",
+        "social-studies",
+        "document-based-questions"
+      ],
+      "tags": ["education", "history", "primary-sources", "humanities"],
+      "suggestedPrompts": [
+        "Turn [the causes of WWI / the Industrial Revolution] into a primary-source inquiry lesson with a testable central question for [Year 10].",
+        "Adapt this 19th-century primary source excerpt for [Grade 7] readers while preserving its historical bias and analytical tension.",
+        "Design a short historical thinking assessment that tests corroboration and sourcing rather than memorised dates."
+      ],
+      "rules": [
+        "plugin-src/rules/core-evidence.md",
+        "plugin-src/rules/edu-history.md"
+      ],
+      "agents": [],
+      "audience": "History, social studies, and humanities teachers (kept separate so STEM teachers stay uncluttered)."
+    },
+    {
+      "name": "edu-systems",
+      "kind": "modular",
+      "band": "educator",
+      "optIn": true,
+      "displayName": "Systems, Orchestrators & Original Frameworks",
+      "shortDescription": "Opt-in: systems thinking, SEEDS, H3Uni Three Horizons, Manning competency bands, and 5 pathway orchestrators",
+      "description": "Opt-in pack of 25 systems-thinking and Original practitioner & Emerging frameworks: systems icebergs, mental models, H3Uni Three Horizons, SEEDS regenerative inquiry, Manning competency bands/rubrics, and 5 multi-skill pathway orchestrators.",
+      "domains": [
+        "systems-thinking",
+        "original-frameworks"
+      ],
+      "icon_png": "plugin-src/icons/edu-systems.png",
+      "icon_svg": "plugin-src/icons/edu-systems.svg",
+      "brandColor": "#985718",
+      "keywords": [
+        "education",
+        "systems-thinking",
+        "original-frameworks",
+        "competency-based",
+        "regenerative-education",
+        "orchestration"
+      ],
+      "tags": ["education", "systems-thinking", "original-frameworks", "opt-in", "orchestrators"],
+      "suggestedPrompts": [
+        "I am unsure how best to assess [Year 7 scientific investigation skills] — walk me through assessment pathway options before building a task.",
+        "Help my [Year 10] class map patterns, structures, and mental models behind [school food waste] and identify actions in their circle of influence.",
+        "Map our school's transition from [traditional grading to competency-based feedback] using Three Horizons and surface the key design dilemmas."
+      ],
+      "rules": [
+        "plugin-src/rules/core-evidence.md",
+        "plugin-src/rules/edu-systems.md"
+      ],
+      "agents": [
+        "plugin-src/agents/pathway-orchestrator.md"
+      ],
+      "audience": "Curriculum innovators, systems-thinking educators, and schools exploring original practitioner frameworks."
+    },
+    {
+      "name": "edu-student",
+      "kind": "modular",
+      "band": "student",
+      "isolated": true,
+      "displayName": "Student Study Coach (Learner Mode)",
+      "shortDescription": "Standalone learner mode ONLY: retrieve-first gates, progressive hints, error coaching, and unassisted checks",
+      "description": "Standalone learner-facing study partner (13 Domain-20 skills). Protects desirable difficulty with retrieve-first gates, explain-first checks, graduated hints, confidence calibration, and unassisted readiness checks. Install ONLY in a separate learner workspace.",
+      "domains": [
+        "student-learning"
+      ],
+      "icon_png": "plugin-src/icons/edu-student.png",
+      "icon_svg": "plugin-src/icons/edu-student.svg",
+      "brandColor": "#1E7A6D",
+      "keywords": [
+        "education",
+        "study-coach",
+        "student-learning",
+        "retrieval-practice",
+        "socratic-tutor",
+        "desirable-difficulty"
+      ],
+      "tags": ["education", "student-mode", "study-coach", "standalone"],
+      "suggestedPrompts": [
+        "Help me revise [photosynthesis / causes of WWI / quadratics] — test what I remember before explaining anything.",
+        "I am stuck on this [maths / physics / essay] problem — coach me step by step with small hints, and do not give me the answer.",
+        "Let me teach [mitosis / supply and demand] back to you, challenge any fuzzy parts, then give me an unassisted check."
+      ],
+      "rules": [
+        "plugin-src/rules/edu-student.md"
+      ],
+      "claude_hooks": "plugin-src/hooks/edu-student.json",
+      "agents": [
+        "plugin-src/agents/study-coach.md"
+      ],
+      "audience": "Learners (secondary, undergrad, self-directed) and teachers testing study mode in an isolated sandbox workspace."
+    },
+    {
+      "name": "education-agent-skills",
+      "kind": "bundle",
+      "band": "archive",
+      "legacy": true,
+      "displayName": "Education Agent Skills (Complete Bundle)",
+      "shortDescription": "Complete all-in-one bundle (all 165 skills / 20 domains) for v3.1.0 compatibility. Everyday teachers: use educator-toolkit.",
+      "description": "Complete all-in-one bundle containing all 165 skills across all 20 domains (including student-facing Domain 20). Retained for full backwards compatibility with v3.1.0 installs and offline mirrors — everyday educators should prefer educator-toolkit (or optional modular packs) for a ~6x lighter context footprint and strict Student Study Coach separation.",
+      "domains": ["*"],
+      "icon_png": "plugin-src/icons/education-agent-skills.png",
+      "icon_svg": "plugin-src/icons/education-agent-skills.svg",
+      "brandColor": "#4E555E",
+      "keywords": [
+        "education",
+        "pedagogy",
+        "curriculum",
+        "assessment",
+        "learning-science",
+        "archive"
+      ],
+      "tags": ["education", "complete-archive", "legacy"],
+      "suggestedPrompts": [
+        "Plan a 6-week unit on [cells / fractions] for [Year 9] with a spaced retrieval schedule and formative checks.",
+        "Audit my lesson plan for hidden access barriers using UDL without lowering expectations.",
+        "Design a 90-minute active staff PD workshop on [formative questioning] with classroom practice moves."
+      ],
+      "rules": [
+        "plugin-src/rules/core-evidence.md",
+        "plugin-src/rules/education-agent-skills.md"
+      ],
+      "agents": [],
+      "audience": "Backwards-compatible archive for existing v3.1.0 CLI setups and offline mirrors (not recommended for everyday teacher sessions)."
+    }
+  ]
+}

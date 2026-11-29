@@ -1,0 +1,41 @@
+{
+  "name": "edu-systems",
+  "version": "3.2.0",
+  "description": "Opt-in pack of 25 systems-thinking and Original practitioner & Emerging frameworks: systems icebergs, mental models, H3Uni Three Horizons, SEEDS regenerative inquiry, Manning competency bands/rubrics, and 5 multi-skill pathway orchestrators.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "systems-thinking",
+    "original-frameworks",
+    "competency-based",
+    "regenerative-education",
+    "orchestration"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Systems, Orchestrators & Original Frameworks",
+    "shortDescription": "Opt-in: systems thinking, SEEDS, H3Uni Three Horizons, Manning competency bands, and 5 pathway orchestrators",
+    "longDescription": "Opt-in pack of 25 systems-thinking and Original practitioner & Emerging frameworks: systems icebergs, mental models, H3Uni Three Horizons, SEEDS regenerative inquiry, Manning competency bands/rubrics, and 5 multi-skill pathway orchestrators.",
+    "developerName": "Gareth Manning",
+    "category": "Education",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/GarethManning/education-agent-skills",
+    "defaultPrompt": [
+      "I am unsure how best to assess [Year 7 scientific investigation skills] — walk me through assessment pathway options before building a task.",
+      "Help my [Year 10] class map patterns, structures, and mental models behind [school food waste] and identify actions in their circle of influence.",
+      "Map our school's transition from [traditional grading to competency-based feedback] using Three Horizons and surface the key design dilemmas."
+    ],
+    "brandColor": "#985718",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

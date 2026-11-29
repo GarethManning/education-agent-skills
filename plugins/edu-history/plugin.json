@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "edu-history",
+  "displayName": "Historical Thinking & Primary Sources",
+  "version": "3.2.0",
+  "description": "10 specialized skills grounded in historical thinking research: evaluating central historical questions, curating and adapting primary sources, modelling sourcing/corroboration/contextualisation, and building document-based lessons.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "history",
+    "historical-thinking",
+    "primary-sources",
+    "social-studies",
+    "document-based-questions"
+  ],
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Turn [the causes of WWI / the Industrial Revolution] into a primary-source inquiry lesson with a testable central question for [Year 10].",
+    "Adapt this 19th-century primary source excerpt for [Grade 7] readers while preserving its historical bias and analytical tension.",
+    "Design a short historical thinking assessment that tests corroboration and sourcing rather than memorised dates."
+  ]
+}

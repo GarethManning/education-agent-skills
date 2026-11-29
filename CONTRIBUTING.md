@@ -59,16 +59,11 @@ A skill's `name` (and its `skill_id` slug) must be **unique across the whole lib
 
 If two skills would share a slug, give one a more specific name — for example `discipline-specific-critical-thinking-task-designer` rather than a second `critical-thinking-task-designer` — and update that `SKILL.md`'s frontmatter `name`, `skill_id`, and `skill_name` plus its folder name to match.
 
-### New domain folders must be added to BOTH plugin manifests
+### New domain folders must be mapped in `plugin-catalog.json`
 
-The `skills` field in each plugin manifest is an **explicit array of the domain folder paths** (e.g. `"./skills/curriculum-assessment"`), because Claude Code and Codex scan only one directory level deep while this repo nests skills two levels deep (`skills/<domain>/<skill>/SKILL.md`). A bare `"./skills/"` root path makes both loaders discover zero skills.
+Multi-platform plugin bundles under `plugins/<pack>/` (for Antigravity, Claude/CoWork, Claude Code, and Codex) and both root marketplace files (`.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json`) are generated deterministically from `plugin-catalog.json`, `plugin-src/`, and canonical `skills/<domain>/<skill>/SKILL.md`.
 
-When you add a **new domain folder**, add its path to the `skills` array in **both**:
-
-- `.claude-plugin/plugin.json`
-- `.codex-plugin/plugin.json`
-
-(`.claude-plugin/marketplace.json` inherits via its `source` field and does not list skills.)
+When you add a **new domain folder**, assign it to a modular pack in `plugin-catalog.json` and regenerate all plugin bundles with `python3 scripts/build-plugins.py` (never hand-edit files inside `plugins/`).
 
 ## Validation before a pull request
 
@@ -81,23 +76,25 @@ npm ci
 npm --prefix mcp-server ci
 ```
 
-After adding or editing canonical skills/resources, regenerate the two tracked views:
+After adding or editing canonical skills/resources, regenerate all three tracked views:
 
 ```bash
 .venv-standard/bin/python scripts/generate-registry.py
 npm --prefix mcp-server run bundle-skills
+.venv-standard/bin/python scripts/build-plugins.py
 ```
 
 Run the project checks separately from the official format gate:
 
 ```bash
-# Project source, registry and library checks
+# Project source, registry, plugin sync and library checks
 .venv-standard/bin/python scripts/validate-skills.py
 .venv-standard/bin/python scripts/validate-registry.py
+.venv-standard/bin/python scripts/build-plugins.py --check
+.venv-standard/bin/python -m unittest discover -s tests -p "test_*.py" -q
 npm test -- --reporter=dot
 
-# Portable roundtrip/safety tests, export and pinned official format validation
-.venv-standard/bin/python -m unittest discover -s tests -p test_standard_export.py -q
+# Portable export and pinned official format validation
 .venv-standard/bin/python scripts/export-standard-skills.py
 .venv-standard/bin/python scripts/validate-standard-skills.py
 
@@ -108,9 +105,9 @@ npm audit --audit-level=high
 npm --prefix mcp-server audit --audit-level=high
 ```
 
-The [CI workflow](.github/workflows/validate.yml) runs these categories on Node 20/Python 3.11 and checks registry/bundle freshness after regeneration. Local integrated results used Node 22.23.4/Python 3.13.2; see the [receipt](docs/audits/agent-skills-build-verification-2026-10-22.md). CI additionally counts skills against the registry; its workflow pins actions and installs the declared dependencies. Local checks do not establish that a remote CI run occurred. The hosted-only library test skips unless its endpoint is configured; do not treat a skipped test as a hosted release check. Format and contract tests do not establish model activation or learner outcomes.
+The [CI workflow](.github/workflows/validate.yml) runs these categories on Node 20/Python 3.11 and checks registry, plugin, and bundle freshness after regeneration. Local integrated results used Node 22.23.4/Python 3.13.2; see the [receipt](docs/audits/agent-skills-build-verification-2026-10-22.md). CI additionally counts skills against the registry; its workflow pins actions and installs the declared dependencies. Local checks do not establish that a remote CI run occurred. The hosted-only library test skips unless its endpoint is configured; do not treat a skipped test as a hosted release check. Format and contract tests do not establish model activation or learner outcomes.
 
-Include the changed **canonical skill folders and resources**, `registry.json` and `mcp-server/src/skills.json` in the review/commit. Do not commit generated `dist/agent-skills/`, `mcp-server/dist/`, `.venv-standard/` or local test output. A locally rebuilt snapshot is not a deployed hosted update. The [developer guide](docs/AGENT_SKILLS.md) describes the strict portable profile and pinned official reference separately from the source schema.
+Include the changed **canonical skill folders and resources**, `registry.json`, `mcp-server/src/skills.json`, and rebuilt `plugins/` + marketplace manifests in the review/commit. Do not commit generated `dist/`, `mcp-server/dist/`, `.venv-standard/` or local test output. A locally rebuilt snapshot is not a deployed hosted update. The [developer guide](docs/AGENT_SKILLS.md) describes the strict portable profile and pinned official reference separately from the source schema, and [docs/PLUGINS.md](docs/PLUGINS.md) documents the multi-platform plugin catalog.
 
 ## Pull request guidance
 

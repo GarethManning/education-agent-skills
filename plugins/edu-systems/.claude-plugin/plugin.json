@@ -1,0 +1,22 @@
+{
+  "name": "edu-systems",
+  "displayName": "Systems, Orchestrators & Original Frameworks",
+  "version": "3.2.0",
+  "description": "Opt-in pack of 25 systems-thinking and Original practitioner & Emerging frameworks: systems icebergs, mental models, H3Uni Three Horizons, SEEDS regenerative inquiry, Manning competency bands/rubrics, and 5 multi-skill pathway orchestrators.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "systems-thinking",
+    "original-frameworks",
+    "competency-based",
+    "regenerative-education",
+    "orchestration"
+  ],
+  "icon": "./assets/icon.png"
+}

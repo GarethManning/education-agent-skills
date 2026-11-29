@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "edu-experiential",
+  "displayName": "Global, Nature & Montessori Pedagogy",
+  "version": "3.2.0",
+  "description": "19 evidence-grounded skills spanning global pedagogies (variation theory, CPA sequences, culturally responsive and phenomenon-based design), outdoor/ecological inquiry, and Montessori environments and work cycles.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "montessori",
+    "experiential-learning",
+    "place-based",
+    "culturally-responsive",
+    "outdoor-learning"
+  ],
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Design a 4-week inquiry unit anchored in [our local river / school garden] that embeds [Year 6 science and geography] goals.",
+    "Create a Concrete-Pictorial-Abstract sequence (or Montessori three-part lesson) to help [ages 7-9] grasp [equivalent fractions / place value].",
+    "Check this [Grade 8] performance task for hidden cultural assumptions and adapt it for a linguistically and culturally diverse international class."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "edu-literacy",
+  "displayName": "Literacy, EAL & Classroom Discourse",
+  "version": "3.2.0",
+  "description": "17 evidence-based skills for disciplinary reading and writing, critical media evaluation, EAL/D vocabulary and sentence frames, hinge questions, Socratic seminars, and dialogic classroom talk.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "literacy",
+    "writing",
+    "eal",
+    "ell",
+    "questioning",
+    "socratic-dialogue"
+  ],
+  "icon": "./assets/icon.png"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "edu-student",
+  "version": "3.2.0",
+  "description": "Standalone learner-facing study partner (13 Domain-20 skills). Protects desirable difficulty with retrieve-first gates, explain-first checks, graduated hints, confidence calibration, and unassisted readiness checks. Install ONLY in a separate learner workspace.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "study-coach",
+    "student-learning",
+    "retrieval-practice",
+    "socratic-tutor",
+    "desirable-difficulty"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Student Study Coach (Learner Mode)",
+    "shortDescription": "Standalone learner mode ONLY: retrieve-first gates, progressive hints, error coaching, and unassisted checks",
+    "longDescription": "Standalone learner-facing study partner (13 Domain-20 skills). Protects desirable difficulty with retrieve-first gates, explain-first checks, graduated hints, confidence calibration, and unassisted readiness checks. Install ONLY in a separate learner workspace.",
+    "developerName": "Gareth Manning",
+    "category": "Education",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/GarethManning/education-agent-skills",
+    "defaultPrompt": [
+      "Help me revise [photosynthesis / causes of WWI / quadratics] — test what I remember before explaining anything.",
+      "I am stuck on this [maths / physics / essay] problem — coach me step by step with small hints, and do not give me the answer.",
+      "Let me teach [mitosis / supply and demand] back to you, challenge any fuzzy parts, then give me an unassisted check."
+    ],
+    "brandColor": "#1E7A6D",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

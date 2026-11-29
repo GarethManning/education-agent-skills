@@ -1,6 +1,6 @@
 # AGENTS.md — Guidance for coding agents working on this repo
 
-This repo is a library of 165 evidence-based education skills across 20 domains, packaged for use in Claude Code, Claude.ai (via MCP), OpenAI Codex, Hermes Agent, and any Agent Skills-compatible tool.
+This repo is a library of 165 evidence-based education skills across 20 domains, packaged as modular multi-platform plugins for Antigravity, Claude/CoWork, Claude Code, and OpenAI Codex, plus Hermes Agent and any Agent Skills-compatible tool.
 
 ## Skill structure
 
@@ -21,12 +21,13 @@ npm test
 
 ## After adding or editing any skill
 
-The MCP server serves a pre-built snapshot — changes to SKILL.md files will NOT appear on the live server until the bundle is rebuilt and committed:
+The MCP server and generated multi-platform plugin bundles serve pre-built views — changes to `SKILL.md` files will NOT appear until all tracked views are rebuilt and committed:
 
 ```bash
 python3 scripts/generate-registry.py
 cd mcp-server && npm run bundle-skills && cd ..
-git add skills/<domain>/<skill-name>/SKILL.md registry.json mcp-server/src/skills.json
+python3 scripts/build-plugins.py
+git add skills/<domain>/<skill-name>/SKILL.md registry.json mcp-server/src/skills.json plugins/ .claude-plugin/marketplace.json .agents/plugins/marketplace.json
 ```
 
-CI will fail if the bundle is out of sync with the skills.
+CI will fail if `registry.json`, `mcp-server/src/skills.json`, or `plugins/` are out of sync with canonical skills.

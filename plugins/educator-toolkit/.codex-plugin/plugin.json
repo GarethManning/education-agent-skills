@@ -1,0 +1,45 @@
+{
+  "name": "educator-toolkit",
+  "version": "3.2.0",
+  "description": "All-in-one evidence-based teaching and curriculum plugin for K-12 teachers, university lecturers, and school leaders: 8 lightweight specialty routers (~536 tokens) and 4 specialist agents loading any of 152 canonical educator skills on demand from references/ (Domains 1-19), keeping Student Study Coach (edu-student) strictly separate.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "teaching",
+    "lesson-planning",
+    "curriculum",
+    "assessment",
+    "rubrics",
+    "udl",
+    "learning-science",
+    "teacher",
+    "pedagogy"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Evidence-Based Teaching & Curriculum",
+    "shortDescription": "Start here: lesson & unit design, rubrics, UDL, EAL, AI literacy, leadership & curriculum — 152 research-grounded skills in 1 plugin",
+    "longDescription": "All-in-one evidence-based teaching and curriculum plugin for K-12 teachers, university lecturers, and school leaders: 8 lightweight specialty routers (~536 tokens) and 4 specialist agents loading any of 152 canonical educator skills on demand from references/ (Domains 1-19), keeping Student Study Coach (edu-student) strictly separate.",
+    "developerName": "Gareth Manning",
+    "category": "Education",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/GarethManning/education-agent-skills",
+    "defaultPrompt": [
+      "Plan a 6-week Year 9 science unit on ecosystems with backwards design, spaced retrieval starters, UDL access options, and EAL vocabulary frames.",
+      "Audit my Year 8 history essay task for hidden access barriers, design an assessment rubric, and set clear classroom AI boundaries.",
+      "Design a 90-minute active staff PD workshop on hinge questions and formative checks for understanding with non-judgemental observation look-fors."
+    ],
+    "brandColor": "#1B2B44",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

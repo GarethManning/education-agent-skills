@@ -1,0 +1,22 @@
+{
+  "name": "edu-experiential",
+  "displayName": "Global, Nature & Montessori Pedagogy",
+  "version": "3.2.0",
+  "description": "19 evidence-grounded skills spanning global pedagogies (variation theory, CPA sequences, culturally responsive and phenomenon-based design), outdoor/ecological inquiry, and Montessori environments and work cycles.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "montessori",
+    "experiential-learning",
+    "place-based",
+    "culturally-responsive",
+    "outdoor-learning"
+  ],
+  "icon": "./assets/icon.png"
+}

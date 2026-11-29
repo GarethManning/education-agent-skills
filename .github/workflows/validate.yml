@@ -28,6 +28,11 @@ jobs:
         run: python3 scripts/validate-skills.py
       - name: Test portable export roundtrip and safety
         run: python -m unittest discover -s tests -p test_standard_export.py -q
+      - name: Check multi-platform plugins are in sync and valid
+        run: |
+          python scripts/build-plugins.py --check
+          python -m unittest discover -s tests -p test_plugin_build.py -q
+          python evals/grade_deterministic.py --static
       - name: Export and validate portable profile (pinned official reference)
         run: |
           python scripts/export-standard-skills.py

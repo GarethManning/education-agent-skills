@@ -1,23 +1,37 @@
 # Using Education Agent Skills in OpenAI Codex
 
-The library can run from local files without the hosted MCP server. Choose the full source plugin or copy selected skills; no paid model run is needed to install files.
+The library runs from local plugin files without any hosted server. **Start with a focused modular pack** (such as `edu-core`) rather than loading all 165 skills at once, and keep `edu-student` in its own separate workspace for learner-facing study sessions.
 
-## Full source plugin
+## Modular plugins (recommended)
 
-Clone [the repository](https://github.com/GarethManning/education-agent-skills) into your usual repository folder, then register **and install** it:
+Register the GitHub marketplace (or a local checkout) and install only the pack(s) you need:
+
+```bash
+codex plugin marketplace add GarethManning/education-agent-skills
+codex plugin add edu-core@education-agent-skills
+codex plugin list --marketplace education-agent-skills --json
+```
+
+From a local clone:
 
 ```bash
 cd /absolute/path/to/education-agent-skills
 codex plugin marketplace add "$PWD"
-codex plugin add education-agent-skills@education-agent-skills
+codex plugin add edu-core@education-agent-skills
 codex plugin list --marketplace education-agent-skills --json
 ```
 
-Registration makes the marketplace available; `plugin add` installs its plugin. The marketplace's local `source.path` is `./`, relative to the repository root. `.codex-plugin/plugin.json` retains an array of **20 domain directories**, each containing skill folders; it does not point at one flattened `./skills/` directory.
+Available modular packs: `edu-core` (Start Here — 26 skills), `edu-literacy` (17), `edu-inclusion` (20), `edu-ai` (21), `edu-experiential` (19), `edu-leadership` (14), `edu-history` (10), `edu-systems` (25, opt-in practitioner & systems), and `edu-student` (13, standalone learner mode only). See [docs/PLUGINS.md](PLUGINS.md) for the 10-second Persona Picker.
 
-Tested with **codex-cli 0.163.0-alpha.11.1** on 22 October 2026 using a fresh, isolated `CODEX_HOME` and config/cache directories, without copying credentials or running a model. Registration, installation and listing succeeded; listing reported `installed: true` and `enabled: true`. The installed cache contained all **165 skill files**, identical to the source, and **12 policy sidecars**. This verifies local packaging and installation, not model selection or activation behavior.
+## Legacy complete archive (all 165 skills)
 
-Start a new Codex session after installation or update. If your desktop client retains its old skill list, reload or restart it and start a new session. Session refresh and actual model invocation were not exercised by the isolated CLI check; client behavior can vary by version.
+For backwards compatibility with v3.1.0 installs and offline mirrors, the complete 165-skill bundle remains available under its original plugin ID:
+
+```bash
+codex plugin add education-agent-skills@education-agent-skills
+```
+
+Each plugin under `plugins/<pack>/` contains a flat `skills/` directory referenced by `.codex-plugin/plugin.json` (`"skills": "./skills/"`), preserving all 12 `agents/openai.yaml` explicit-only sidecars verbatim. Start a new Codex session after installation or update; if your desktop client retains its old skill list, reload or restart it and start a new session.
 
 ## Selected skills: extended source or portable profile
 
@@ -69,16 +83,16 @@ The open Agent Skills format has **no universal explicit-only control**. Other c
 
 ## Updating and troubleshooting
 
-The source plugin version is 2.2.0 in release v3.1.0. A local plugin is installed into a cache. Updating the checkout alone does not prove that cache refreshed. After deliberately updating your clone, remove and reinstall the plugin, then check its listing and start a new session:
+The multi-platform plugin bundles are versioned in `plugin-catalog.json` (currently `3.2.0`; historical v3.1.0 releases shipped version `2.2.0`). A local plugin is installed into a cache. Updating the checkout alone does not prove that cache refreshed. After deliberately updating your clone, remove and reinstall the pack(s) you use (for example `edu-core`), verify the listing, and start a new session:
 
 ```bash
 cd /absolute/path/to/education-agent-skills
 git pull
-codex plugin remove education-agent-skills@education-agent-skills
-codex plugin add education-agent-skills@education-agent-skills
+codex plugin remove edu-core@education-agent-skills
+codex plugin add edu-core@education-agent-skills
 codex plugin list --marketplace education-agent-skills --json
 ```
 
-For a Git-backed marketplace, `codex plugin marketplace upgrade` refreshes marketplace snapshots; still verify the installed plugin and refresh the session. For selected portable copies, download the current release or regenerate the profile and replace each entire installed folder, preserving any intentional local edits elsewhere first. For source copies, replace each folder from the updated source. Do not hand-edit generated exports as a second source tree.
+For a Git-backed marketplace, `codex plugin marketplace upgrade` refreshes marketplace snapshots; still verify the installed plugin and refresh the session. For selected portable copies, download the current release or regenerate the profile and replace each entire installed folder, preserving any intentional local edits elsewhere first. For source copies, replace each folder from the updated source. Do not hand-edit generated plugins or exports as a second source tree.
 
-If discovery appears absent, check that the plugin is installed and enabled, each configured domain directory exists in the installed cache, and selected copies contain `SKILL.md` directly inside their folder. Preserve `references/education.json` and `agents/openai.yaml` when present. A valid manifest or successful listing alone does not demonstrate that a running model has loaded a skill.
+If discovery appears absent, check that the plugin is installed and enabled, its cached flat `skills/` directory contains each `<skill-name>/SKILL.md` directly inside `skills/`, and selected copies contain `SKILL.md` directly inside their folder. Preserve `references/` and `agents/openai.yaml` when present. A valid manifest or successful listing alone does not demonstrate that a running model has loaded a skill.

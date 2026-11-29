@@ -1,100 +1,116 @@
+<p align="left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme-mark-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/readme-mark-light.svg">
+    <img alt="Education Agent Skills mark" src="assets/readme-mark-light.svg" width="44">
+  </picture>
+</p>
+
 # Education Agent Skills Library
 
 [![Skills](https://img.shields.io/badge/skills-165-blue)](https://github.com/GarethManning/education-agent-skills)
+[![Plugin](https://img.shields.io/badge/flagship%20plugin-educator--toolkit%20v3.2.0-1B2B44)](https://github.com/GarethManning/education-agent-skills/releases/tag/v3.2.0)
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![Last Commit](https://img.shields.io/github/last-commit/GarethManning/education-agent-skills)](https://github.com/GarethManning/education-agent-skills/commits/main)
 
-An independent open-source library of **165 education skills across 20 domains**: practical instructions that help AI agents support lesson planning, assessment, curriculum design and learning. It brings named research and clearly labelled original practitioner frameworks into reusable workflows, with limitations and educator judgement built in. Domains 1–19 support teachers and designers; Domain 20 contains **13 student-facing skills** for study interactions.
+**Turn Claude, Google Antigravity, or OpenAI Codex into an evidence-based teaching, curriculum, and classroom-resource partner — free, open-source, and running 100% locally on your own AI account.**
 
-The library uses [Agent Skills](https://agentskills.io/home), the open format originally developed by Anthropic and adopted across an open ecosystem. Each skill is a folder with a named and described `SKILL.md`, instructions and optional supporting resources. Existing Claude/plugin and MCP integrations use the rich source files; a generated portable edition passes the official format validator. See [standards and verification](#agent-skills-format-and-verification) for exactly what was checked and [skill quality](docs/SKILL_QUALITY.md) for the educational review approach. Format compatibility is not certification of teaching effectiveness.
+Built on **165 research-grounded education skills across 20 domains** with zero external servers, zero subscriptions, and zero student data collection.
 
-**22 October 2026 — v3.1.0:** The library now has a portable edition checked against the official Agent Skills reference tool, 37 targeted educational revisions and eight guides with reorganized optional examples. Skill IDs and interfaces stay stable. [Read the update and its limits](docs/releases/v3.1.0.md).
-
-The library-operated public MCP service was retired with this release; public signup is no longer offered. Use the [portable download](https://github.com/GarethManning/education-agent-skills/releases/download/v3.1.0/education-agent-skills-portable-v3.1.0.zip), source plugins, manual prompts or local/self-hosted MCP below. Existing remote-only clients need a supported local route or an endpoint they operate; migration is not automatic.
+- **Install the flagship Educator Toolkit in 60 seconds →** [Download & Install](#install-in-60-seconds)
+- **See what it actually builds →** [Try It With a Real Prompt](#try-it-with-a-real-prompt)
+- **Developers, EdTech builders & existing v3.1.0 setups →** [Portable ZIP, schema, local MCP & compatibility](#agent-skills-format-and-verification)
 
 ---
 
-## Get Started
+## Start Here: `educator-toolkit` (Evidence-Based Teaching & Curriculum)
 
-Start with the [v3.1.0 GitHub release](https://github.com/GarethManning/education-agent-skills/releases/tag/v3.1.0), choose a local integration for Claude, Codex or Hermes, or copy the portable edition into another compatible client. Client versions and activation behaviour vary; the [verification receipt](docs/audits/agent-skills-build-verification-2026-10-22.md) records the tested limits.
+Most teachers, university lecturers, curriculum leads, and school leaders only ever need **one plugin**: **`educator-toolkit`**.
 
-Local skill files need no library-operated service. MCP users can [run locally over stdio or operate their own hosted endpoint](mcp-server/README.md).
+Instead of dumping 152 long guides into your AI chat at once (which slows models down and causes clients to quietly drop skills), **`educator-toolkit`** works like a **filing cabinet with 8 labelled drawers**:
 
-### Claude
+1. **Tiny startup footprint (~520 tokens):** Your AI loads only 8 short specialty drawers (*Classroom Teaching & Assessment · Literacy, EAL & Discourse · Inclusion, Wellbeing & SRL · AI Literacy & Learning Design · Global, Nature & Montessori · Leadership, PD & Alignment · Historical Thinking & Primary Sources · Systems & Original Frameworks*).
+2. **Reads the full guide only when needed:** Ask in plain English — even across multiple subjects at once (e.g., a 12-week debate term plan with rubrics, or a Year 8 science lesson + UDL barrier audit + EAL sentence frames). Your AI opens only the exact research-grounded guide(s) it needs from `references/` and leaves the other 150 closed.
+3. **Built-in Red-Pen Self-Audit & Monday-morning craft:**
+   - **Walks the talk:** Enacts the learning science it cites (for example, putting explicit worked examples in the first 10–15 minutes for novices rather than hiding them at the end of a lesson) and keeps single lessons, audits, and 30-minute PD crisp and scannable (~550–900 words).
+   - **Live primary-source search (no fabricated quotes):** When web search is enabled in your AI client, actively retrieves real, verifiable public-archive primary sources and URLs (Imperial War Museum, UK National Archives, Library of Congress, Digital Inquiry Group) — and falls back cleanly to naming the archive collection when offline.
+   - **Mayer/UDL classroom slides & printable graphic organisers:** Uses your AI client's native Artifact, `.pptx`/`.docx`, Google Slides, or printable HTML output — keeping slides clean (≤30 words/slide with full teacher talk in Speaker Notes) and keeping student handouts airy, print-ready, and strictly separated from `Do Not Print` answer keys.
+   - **Pedagogical & safeguarding guardrails:** Refuses pseudoscience (Learning Styles/VAK, Left/Right-Brain grouping, Dale's 10/20/75 Pyramid, coloured-overlay dyslexia myths), never diagnoses ADHD/dyslexia/autism/trauma or delays SENCO/IEP/safeguarding referrals, flags identifiable student PII, and keeps 12 specialised workflows explicit-only unless you ask for them.
 
-**CoWork** — the repository URL for plugin import is:
+> **Measured quality (independent cross-model blind test):** In untruncated head-to-head stress tests across 5 high-friction teacher scenarios (disguised neuromyths, novice discovery traps, flawed History lesson audits, university AI-detector panics, and zero-prep differentiation), **`educator-toolkit`** swept **10/10 blind #1 rankings** across two independent model families (OpenAI Codex and Gemini). Full evidence & honest limits: [Red-Team Audit (29 Nov 2026)](docs/audits/educator-toolkit-redteam-2026-11-29.md) · [Suite vs. Modular Eval (25 Nov 2026)](docs/audits/master-suite-eval-2026-11-25.md).
 
-```
-https://github.com/GarethManning/education-agent-skills
-```
+---
 
-**Claude Code** — for 2.1.275+ use the command recommended by the tested 2.1.307 validator:
+## Install in 60 Seconds
 
-```text
-/plugin install education-agent-skills --marketplace GarethManning/education-agent-skills
-```
+All plugins are free, open-source (**CC BY-SA 4.0**), and run locally using **your own AI subscription or tokens**. Nothing you previously used is deprecated — manual copy-paste, the portable Agent Skills ZIP, Hermes, local MCP, and the original 165-skill `education-agent-skills` bundle all continue working unchanged.
 
-Claude 2.1.307 passed local manifest validation with advisory warnings; installation and session activation were not tested. For older clients without this syntax, use manual prompt copying below or follow that client's local-plugin instructions; repository-URL CLI installation is not established by this check.
+### 1. Direct Download (Easiest One-File ZIP)
 
-**Claude Desktop (local MCP)** — follow the [local stdio setup](mcp-server/README.md#run-locally-stdio). For a client that only accepts remote MCP, operate your own authenticated endpoint using the [self-hosting guide](mcp-server/README.md#self-hosted-http). The former public connector and signup are no longer supported; its credentials do not automatically transfer to your endpoint.
+- **Download [`educator-toolkit-v3.2.0.zip`](https://github.com/GarethManning/education-agent-skills/releases/download/v3.2.0/educator-toolkit-v3.2.0.zip)** from the [v3.2.0 GitHub Release](https://github.com/GarethManning/education-agent-skills/releases/tag/v3.2.0) — ready to upload directly in **Claude Desktop / CoWork** or install locally in **Google Antigravity** (`agy plugin install ./educator-toolkit-v3.2.0.zip`).
 
-### OpenAI Codex
+### 2. Claude (Desktop / CoWork) & Claude Code
 
-Codex does **not** need the hosted MCP server. Recommended local setup:
+- **Claude Desktop & CoWork (point-and-click):** Open **Plugins → Add from GitHub**, paste `https://github.com/GarethManning/education-agent-skills`, and toggle **`educator-toolkit`** ON. Or click **Upload plugin** and select [`educator-toolkit-v3.2.0.zip`](https://github.com/GarethManning/education-agent-skills/releases/download/v3.2.0/educator-toolkit-v3.2.0.zip).
+- **Claude Code (command line):**
+  ```text
+  /plugin install educator-toolkit --marketplace GarethManning/education-agent-skills
+  ```
+- **Claude Desktop (optional local MCP):** Follow [mcp-server/README.md](mcp-server/README.md) for local stdio or self-hosted HTTP. *(The former public MCP endpoint retired in v3.1.0.)*
 
-```bash
-git clone https://github.com/GarethManning/education-agent-skills.git
-cd education-agent-skills
-codex plugin marketplace add "$PWD"
-codex plugin add education-agent-skills@education-agent-skills
-codex plugin list --marketplace education-agent-skills --json
-```
+### 3. Google Antigravity (App, IDE & CLI)
 
-The manifests list all 20 domain directories. Registration and installation are separate steps. Codex CLI 0.163.0-alpha.11.1 passed isolated registration, installation and listing with 165 source skills and their resources; actual model activation and desktop refresh were not tested. Start a new session after installation; see the full guide for refresh and cache updates.
+- **One-line install** (then open **Customizations → Installed**):
+  ```bash
+  agy plugin install https://github.com/GarethManning/education-agent-skills/tree/main/plugins/educator-toolkit
+  ```
+- Or download [`educator-toolkit-v3.2.0.zip`](https://github.com/GarethManning/education-agent-skills/releases/download/v3.2.0/educator-toolkit-v3.2.0.zip) and run `agy plugin install ./educator-toolkit-v3.2.0.zip`.
 
-For one or two individual skills, copy them into your global Codex skills directory:
+### 4. OpenAI Codex (App & CLI)
 
-```bash
-mkdir -p ~/.codex/skills
-cp -r skills/<domain>/<skill-name> ~/.codex/skills/
-```
+- **Codex App:** Open **Plugins / Marketplace**, add `GarethManning/education-agent-skills`, enable **`educator-toolkit`**, and start a new session.
+- **Codex CLI:**
+  ```bash
+  codex plugin marketplace add GarethManning/education-agent-skills
+  codex plugin add educator-toolkit@education-agent-skills
+  ```
+  Start a new session after installing or updating. Full Codex guide: [docs/CODEX.md](docs/CODEX.md).
 
-Example:
+### 5. Universal Agent Skills CLI, Manual Copy-Paste, Hermes & Portable ZIP
 
-```bash
-cp -r skills/memory-learning-science/spaced-practice-scheduler ~/.codex/skills/
-```
+- **Any Agent Skills client (`skills.sh` CLI):**
+  ```bash
+  npx skills add GarethManning/education-agent-skills
+  ```
+- **Manual (zero setup, any AI chat):** Open any skill under `skills/<domain>/<skill-name>/SKILL.md`, copy the prompt section, and paste it into any AI chat with your subject, age group, and context.
+- **Hermes Agent:** `hermes skills tap add GarethManning/education-agent-skills` ([docs/HERMES.md](docs/HERMES.md)).
+- **Portable Agent Skills ZIP:** Download the [portable ZIP](https://github.com/GarethManning/education-agent-skills/releases/download/v3.1.0/education-agent-skills-portable-v3.1.0.zip) verified against the official [Agent Skills](https://agentskills.io/home) validator (`skills-ref` 0.1.0), or build it locally ([docs/AGENT_SKILLS.md](docs/AGENT_SKILLS.md#generate-the-portable-edition)).
 
-Full Codex guide: [docs/CODEX.md](docs/CODEX.md).
+<details>
+<summary><strong>Need optional single-subject packs, standalone Student Study Coach, or the original 165-skill bundle?</strong></summary>
 
-### Hermes Agent
+Everything remains available alongside `educator-toolkit` — nothing has been removed or deprecated:
 
-Hermes users should keep this repository as the canonical source, then install only the skills they actually need locally.
+- **8 optional modular educator packs** (for schools wanting strict single-domain scoping): `edu-core` (26), `edu-literacy` (17), `edu-inclusion` (20), `edu-ai` (21), `edu-experiential` (19), `edu-leadership` (14), `edu-history` (10), and `edu-systems` (25, opt-in Original/Emerging frameworks).
+- **Standalone Student Study Coach (`edu-student`, 13 Domain-20 skills):** Kept strictly separate from `educator-toolkit` (**The Two-Room Rule** — never install `edu-student` in the same workspace as teacher plugins; use a dedicated learner workspace if testing study mode alongside or instead of built-in platform Study/Learning modes).
+- **Complete 165-skill compatibility bundle (`education-agent-skills`):** Retained for full backwards compatibility with v3.1.0 installs and offline mirrors.
 
-```bash
-hermes skills tap add GarethManning/education-agent-skills
-hermes skills install \
-  GarethManning/education-agent-skills/skills/original-frameworks/learning-target-authoring-guide \
-  --category education --yes
-```
+Full plugin breakdown, persona picker, and maintainer commands: [docs/PLUGINS.md](docs/PLUGINS.md).
 
-Recommended starting point: install selected skills or a small starter pack rather than all 165 skills. That keeps your local Hermes index useful instead of noisy.
+</details>
 
-Hermes v0.18.0 (2026.7.1) listed all 165 portable skills and read selected main files, metadata and a moved example in an isolated local profile. Hub installation, updates and model invocation were not tested in that check.
+---
 
-If you want intelligent skill discovery and recommendation rather than local/offline installs, run local/self-hosted MCP and use its `find_skills` and `suggest_skills` tools. The MCP route and the Hermes tap serve different adopter types; a separate Hermes plugin is not currently planned.
+## Try It With a Real Prompt
 
-Full Hermes guide: [docs/HERMES.md](docs/HERMES.md).
+Install **`educator-toolkit`** and talk to your AI in plain English — paste in your own lesson plan, unit outline, rubric, or curriculum draft:
 
-### Any Agent Skills-compatible tool
+- **Design a full term with rubrics:** *"Build a 12-week Grade 10 Public Forum Debate term plan (2 × 90 min/week, 20 students) with heavy modelling, slow-motion debates, integrated research skills, at least 2 formal debates per student, and rubrics for research, argumentation, and speaking."*
+- **Generate classroom slides & a printable graphic organiser:** *"Build a Mayer-grounded classroom slide deck (≤30 words per slide, teacher talk in Speaker Notes) and a 1-page printable student graphic organiser for teaching how to build a debate contention."*
+- **Audit a real lesson honestly:** *"Here is my real Year 8 History lesson plan [paste text]. Don't flatter me — catch factual, historical-thinking, and timing weaknesses, find a real public-archive primary source, and give me an upgraded 50-minute plan I can teach tomorrow."*
+- **Zero-prep differentiation:** *"I'm an exhausted Year 5 teacher with 28 kids (6 EAL beginners, 3 dyslexic readers, 4 high-attainers) and 20 minutes before lunch. Give me a ready-to-teach 45-minute science lesson on states of matter without making me prep 4 different worksheets."*
 
-Download the [portable ZIP](https://github.com/GarethManning/education-agent-skills/releases/download/v3.1.0/education-agent-skills-portable-v3.1.0.zip) and extract it: `agent-skills/` contains 165 skill folders, accompanied by an installation note. For clients requiring strict standard frontmatter, copy from `agent-skills/<skill-name>/`. Maintainers can instead generate the same profile at `dist/agent-skills/` using the [isolated Python setup](docs/AGENT_SKILLS.md#generate-the-portable-edition). Copy the complete selected folder into your client's skills directory, preserving `references/`, `agents/` and other included files. Using the copied skills needs no Python or Node build. Check the client's discovery path and invocation controls; generic clients may ignore vendor policy files.
-
-### Manual (no setup)
-
-1. Open any skill file in the repository (under `skills/`)
-2. Copy the prompt block
-3. Paste it into any AI and fill in the fields for your class or context
+> **Honest note on impact:** AI drafts are starting points for professional educator judgement, not empirically validated classroom interventions. Always give any generated lesson, citation, or answer key a quick 2-minute educator check before stepping into class. See [Red-Team Audit (29 Nov 2026)](docs/audits/educator-toolkit-redteam-2026-11-29.md) and [Suite vs. Modular Eval (25 Nov 2026)](docs/audits/master-suite-eval-2026-11-25.md) for measured results and limits.
 
 ---
 
@@ -106,14 +122,6 @@ I'd love to hear your thoughts. If you have suggestions, find bugs, or want to c
 - X: https://x.com/worldteacherman
 - LinkedIn: https://www.linkedin.com/in/gareth-manning-a404b387/
 - Open a Pull Request or Issue on GitHub
-
----
-
-**I'm an educator — [start here](#try-it-now)**
-No setup required. Use the plugin, a local skill install, or manual copy-paste and start teaching.
-
-**I'm a developer or AI builder — [start here](#architecture)**
-YAML schemas, typed inputs and outputs, chaining metadata, [local/self-hosted MCP](#mcp-server).
 
 ---
 
@@ -147,23 +155,9 @@ That is one use case. The same library can power school-wide curriculum audits, 
 
 ## Try It Now
 
-### With a runtime install (recommended)
+### Manual prompt example (no plugin needed)
 
-Install the skills in Claude, Codex, or Hermes, then tell your agent what you need in plain language. The relevant skills can be selected automatically or searched locally.
-
-**Example:** Say *"I'm planning a Year 9 science unit on cells — 6 weeks, 3 lessons a week."*
-
-An agent could combine the **Backwards Design Unit Planner**, the **Spaced Practice Scheduler**, and the **Retrieval Practice Generator** to draft a lesson plan with spaced retrieval and formative assessment activities for educator review. This is an illustrative workflow, not a measured multi-agent run or a 90-second performance guarantee.
-
-### Without the plugin (manual)
-
-No API key. No technical setup. No dependencies.
-
-1. Open any skill file in the repository (under `skills/`)
-2. Copy the prompt block
-3. Paste it into any AI and fill in the fields for your class or context
-
-**Example:** Open `skills/memory-learning-science/spaced-practice-scheduler/SKILL.md` and provide:
+Open `skills/memory-learning-science/spaced-practice-scheduler/SKILL.md`, copy the prompt into any AI chat, and provide:
 
 - Topics: Cell structure, Cell transport, Cell division, Enzymes, Biological molecules
 - Timeline: 8-week term, starting 3 February
@@ -267,7 +261,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for inclusion criteria. The standard is h
 
 ### Workflow for adding or revising a skill
 
-Edit the canonical skill and its resources, then regenerate `registry.json` and `mcp-server/src/skills.json`. Generate and validate the portable edition separately; generated distribution folders stay ignored. The [contributor guide](CONTRIBUTING.md#validation-before-a-pull-request) gives dependency setup, exact checks and files to include. Updating a clone does not necessarily refresh an installed plugin cache or copied skill; follow the client update instructions. A rebuilt local MCP snapshot is not a hosted release.
+Edit the canonical skill and its resources, then regenerate `registry.json`, `mcp-server/src/skills.json`, and the multi-platform plugin bundles (`python3 scripts/build-plugins.py`). Generate and validate the portable edition separately; generated `dist/` folders stay ignored. The [contributor guide](CONTRIBUTING.md#validation-before-a-pull-request) gives dependency setup, exact checks and files to include. Updating a clone does not necessarily refresh an installed plugin cache or copied skill; follow the client update instructions. A rebuilt local MCP snapshot is not a hosted release.
 
 ---
 

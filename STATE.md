@@ -1,8 +1,18 @@
 # State — Education Agent Skills Library
 
-Last updated: 22 October 2026. Independent open-source education project.
+Last updated: 29 November 2026. Independent open-source education project.
 
-## Current milestone — public release and hosted retirement
+## Current milestone — v3.2.0 Flagship Educator Toolkit (`educator-toolkit`), Multi-Platform Plugins & Cross-Model Red-Team Hardening
+
+Ready for v3.2.0 GitHub release and official plugin directory submissions (canonical `skills/` untouched):
+
+- **Flagship Educator Plugin (`educator-toolkit` — "Evidence-Based Teaching & Curriculum"):** Built deterministically via `scripts/build-plugins.py` as 1 plugin with **8 specialty routers** (`2,081` chars / ~520 tokens startup footprint) → all **152 canonical educator skills** (Domains 1–19) in `references/*.md` + **4 specialist subagents** (`unit-architect`, `inclusion-access-partner`, `curriculum-panel-reviewer`, `pathway-orchestrator`) + Claude Code `UserPromptSubmit` protocol hook (`.claude-plugin/hooks.json`). Hardened on 29 Nov with a silent **Red-Pen Self-Audit**, **live public-archive primary-source web search** (with graceful offline fallback), **Mayer/UDL classroom slide & printable graphic-organiser craft**, and numbered 1-click follow-ups. Strictly excludes Domain 20 (`edu-student`) and quarantines all 12 explicit-only skills.
+- **Cross-Model Adversarial Validation (10/10 Blind Sweep):** In untruncated head-to-head stress tests across 5 high-friction educator scenarios, upgraded `educator-toolkit` ranked **#1 on 5/5 scenarios from OpenAI Codex** and **#1 on 5/5 scenarios from Gemini** (mean blind score jumped from 4.0–4.7 → 7.0–7.6 vs. Plain AI 4.4–5.0), plus live-verified on a 12-week Grade 10 Public Forum Debate course pack and Session 4 Mayer slide deck + printable graphic organiser. Recorded in [educator-toolkit-redteam-2026-11-29.md](docs/audits/educator-toolkit-redteam-2026-11-29.md) and [master-suite-eval-2026-11-25.md](docs/audits/master-suite-eval-2026-11-25.md).
+- **11-Plugin Multi-Platform Marketplace (`v3.2.0`) & Full Backwards Compatibility:** `educator-toolkit` (#1 flagship) + 8 optional modular educator packs + standalone `edu-student` + complete 165-skill `education-agent-skills` compatibility bundle, all passing `agy plugin validate --strict` (dirs + release ZIPs + marketplace schema), `claude plugin validate --profile directory --strict` (marketplace + all 11 plugins, 0 errors, 0 warnings), isolated `codex plugin` install/cache checks, 30/30 Python unit tests, and 0-token CI static gate (`evals/grade_deterministic.py --static`). Nothing previously shipped (`skills/`, portable export, Hermes, local MCP) was removed or deprecated.
+
+---
+
+## Previous milestone — v3.1.0 public release and hosted retirement
 
 Gareth authorized GitHub publication, a portable download and retirement of the operated public MCP; he explicitly waived cost/usage review. Source/package preparation and independent review are complete. Both verified repository-linked Vercel projects are disconnected from Git and paused; former public MCP/signup endpoints return 503 DEPLOYMENT_PAUSED. Local stdio/self-hosted HTTP source and authentication protections remain available.
 

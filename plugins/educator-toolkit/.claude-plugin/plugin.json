@@ -1,0 +1,27 @@
+{
+  "name": "educator-toolkit",
+  "displayName": "Evidence-Based Teaching & Curriculum",
+  "version": "3.2.0",
+  "description": "All-in-one evidence-based teaching and curriculum plugin for K-12 teachers, university lecturers, and school leaders: 8 lightweight specialty routers (~536 tokens) and 4 specialist agents loading any of 152 canonical educator skills on demand from references/ (Domains 1-19), keeping Student Study Coach (edu-student) strictly separate.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "teaching",
+    "lesson-planning",
+    "curriculum",
+    "assessment",
+    "rubrics",
+    "udl",
+    "learning-science",
+    "teacher",
+    "pedagogy"
+  ],
+  "icon": "./assets/icon.png",
+  "hooks": "./.claude-plugin/hooks.json"
+}

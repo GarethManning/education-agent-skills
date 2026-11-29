@@ -1,0 +1,23 @@
+{
+  "name": "edu-core",
+  "displayName": "Classroom Teaching & Assessment",
+  "version": "3.2.0",
+  "description": "Start-here pack for classroom teachers and university lecturers: 26 Strong/Moderate evidence-based skills covering backwards design, rubrics, assessment validity, explicit instruction, cognitive load, spacing, and retrieval practice.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "teaching",
+    "lesson-planning",
+    "assessment",
+    "rubrics",
+    "learning-science",
+    "explicit-instruction"
+  ],
+  "icon": "./assets/icon.png"
+}

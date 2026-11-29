@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "edu-ai",
+  "displayName": "AI Literacy & AI Learning Design",
+  "version": "3.2.0",
+  "description": "21 evidence-based skills bridging classroom AI literacy (assignment boundaries, output audits, hallucination checks) and AI learning science (adaptive hints, digital worked examples, feedback design, tutoring dialogues).",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "ai-literacy",
+    "edtech",
+    "intelligent-tutoring",
+    "adaptive-learning",
+    "learning-science"
+  ],
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Review my [Year 11 essay / university case study] — map where AI helps vs. undermines learning and draft a clear student AI policy.",
+    "Design a class activity where [Grade 10] students audit an AI-generated answer on [genetics / climate policy] to spot hallucinations and weak evidence.",
+    "Build a digital worked-example sequence with fading scaffolds and graduated hints for [balancing equations / Python loops] so learners avoid over-reliance."
+  ]
+}

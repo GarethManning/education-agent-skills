@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "edu-literacy",
+  "displayName": "Literacy, EAL & Classroom Discourse",
+  "version": "3.2.0",
+  "description": "17 evidence-based skills for disciplinary reading and writing, critical media evaluation, EAL/D vocabulary and sentence frames, hinge questions, Socratic seminars, and dialogic classroom talk.",
+  "author": {
+    "name": "Gareth Manning",
+    "url": "https://github.com/GarethManning"
+  },
+  "homepage": "https://github.com/GarethManning/education-agent-skills",
+  "repository": "https://github.com/GarethManning/education-agent-skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "education",
+    "literacy",
+    "writing",
+    "eal",
+    "ell",
+    "questioning",
+    "socratic-dialogue"
+  ],
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Pull out the tricky academic vocabulary in this [science / history] text for my EAL learners and write tiered sentence frames for class discussion.",
+    "Create a writing scaffold to help [Grade 9] students structure an evidence-based [lab report / argument essay] without writing it for them.",
+    "Write a mid-lesson hinge question and a 15-minute Socratic discussion sequence to surface misconceptions about [climate feedback loops / theme in Macbeth]."
+  ]
+}
